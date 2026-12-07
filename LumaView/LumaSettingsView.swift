@@ -99,7 +99,8 @@ struct LumaSettingsView: View {
             }
         }
         .padding(24)
-        .frame(width: 560, height: tab == 0 ? (updateChecker.hasUpdate ? 320 : 280) : 510)
+        .frame(width: 560, height: tab == 0 ? nil : 510, alignment: .top)
+        .fixedSize(horizontal: false, vertical: tab == 0)
         .background(Color(nsColor: .windowBackgroundColor))
         .preferredColorScheme(appearance.colorScheme)
         .environment(\.locale, language.locale)
@@ -154,11 +155,7 @@ struct LumaSettingsView: View {
                             .help(l.text("update.quitHint"))
                     }
                 }
-                Text(l.text("settings.updatePrivacy"))
-                    .font(.caption).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 0)
         }
     }
 
