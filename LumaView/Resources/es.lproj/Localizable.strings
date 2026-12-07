@@ -158,7 +158,7 @@
 "menu.moveToTrash" = "Trasladar a la papelera";
 "button.cancel" = "Cancelar";
 "trash.confirmTitle" = "¿Trasladar este archivo a la papelera?";
-"trash.confirmMessage" = "«%@» se trasladará a la papelera. Puedes restaurarlo desde el Finder. Tras esta primera confirmación, al pulsar Suprimir se trasladará el archivo actual a la papelera de inmediato. Mantener pulsada la tecla no eliminará más archivos. Espera al menos 0,8 segundos entre eliminaciones.";
+"trash.confirmMessage" = "«%@» se trasladará a la papelera. Puedes restaurarlo desde el Finder.";
 "trash.failed" = "No se ha podido trasladar el archivo a la papelera";
 "trash.selectionChanged" = "El archivo cambió en el disco. Revisa la vista previa actualizada antes de moverlo a la papelera.";
 
@@ -179,3 +179,23 @@
 "pdf.go" = "Ir";
 "update.viewVersion" = "Ver versión";
 "window.openingBatch" = "Abriendo %lld ventanas nuevas…";
+"status.copied" = "Copiado al portapapeles";
+"button.delete" = "Eliminar";
+"trash.deletePhotoTitle" = "¿Eliminar la foto?";
+"trash.deletePhotoMessage" = "«%@» se trasladará a la papelera. Pulsa Intro para eliminar o Esc para cancelar.";
+"defaults.setAsDefault" = "Usar como app predeterminada para imágenes…";
+"help.title" = "Atajos de teclado";
+"help.close" = "Pulsa I o Esc para cerrar";
+"help.key.space" = "Espacio";
+"help.next" = "Foto siguiente";
+"help.previous" = "Foto anterior";
+"help.zoom" = "Acercar / alejar";
+"help.fullscreen" = "Pantalla completa / ventana";
+"help.copy" = "Copiar la foto al portapapeles";
+"help.trash" = "Eliminar foto (pide confirmación; luego Intro)";
+"help.trashNow" = "Eliminar foto sin preguntar";
+"help.reveal" = "Cerrar el visor y mostrar el archivo en el Finder";
+"help.info" = "Mostrar / ocultar esta ventana";
+"help.quit" = "Salir de la aplicación";
+"help.trackpad" = "Trackpad";
+"help.gestures" = "Pellizca para hacer zoom, desplaza para moverte, desliza para cambiar de foto, doble clic para ajustar";

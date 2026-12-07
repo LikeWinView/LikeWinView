@@ -158,7 +158,7 @@
 "menu.moveToTrash" = "Placer dans la corbeille";
 "button.cancel" = "Annuler";
 "trash.confirmTitle" = "Placer ce fichier dans la corbeille ?";
-"trash.confirmMessage" = "« %@ » sera placé dans la corbeille. Vous pourrez le restaurer dans le Finder. Après cette première confirmation, la touche Supprimer placera immédiatement le fichier actuel dans la corbeille. Maintenir la touche enfoncée ne supprimera pas d’autres fichiers. Attendez au moins 0,8 seconde entre deux suppressions.";
+"trash.confirmMessage" = "« %@ » sera placé dans la corbeille. Vous pourrez le restaurer dans le Finder.";
 "trash.failed" = "Impossible de placer le fichier dans la corbeille";
 "trash.selectionChanged" = "Le fichier a changé sur le disque. Vérifiez l’aperçu actualisé avant de le placer dans la corbeille.";
 
@@ -179,3 +179,23 @@
 "pdf.go" = "Aller";
 "update.viewVersion" = "Voir la version";
 "window.openingBatch" = "Ouverture de %lld nouvelles fenêtres…";
+"status.copied" = "Copié dans le presse-papiers";
+"button.delete" = "Supprimer";
+"trash.deletePhotoTitle" = "Supprimer la photo ?";
+"trash.deletePhotoMessage" = "« %@ » sera placé dans la corbeille. Appuyez sur Retour pour supprimer ou sur Échap pour annuler.";
+"defaults.setAsDefault" = "Définir comme app par défaut pour les images…";
+"help.title" = "Raccourcis clavier";
+"help.close" = "Appuyez sur I ou Échap pour fermer";
+"help.key.space" = "Espace";
+"help.next" = "Photo suivante";
+"help.previous" = "Photo précédente";
+"help.zoom" = "Zoom avant / arrière";
+"help.fullscreen" = "Plein écran / fenêtre";
+"help.copy" = "Copier la photo dans le presse-papiers";
+"help.trash" = "Supprimer la photo (demande confirmation, puis Retour)";
+"help.trashNow" = "Supprimer la photo sans confirmation";
+"help.reveal" = "Fermer la visionneuse et afficher le fichier dans le Finder";
+"help.info" = "Afficher / masquer cette fenêtre";
+"help.quit" = "Quitter l’application";
+"help.trackpad" = "Trackpad";
+"help.gestures" = "Pincer pour zoomer, défiler pour déplacer, balayer pour parcourir, double-clic pour ajuster";

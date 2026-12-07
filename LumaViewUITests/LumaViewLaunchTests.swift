@@ -759,6 +759,8 @@ final class LumaViewLaunchTests: XCTestCase {
             app.launchArguments += ["-luma.appearance", appearance]
         }
         app.launchEnvironment["LUMAVIEW_DISABLE_UPDATE_CHECK"] = "1"
+        // Окна с изображением по умолчанию открываются на весь экран; UI-тесты проверяют оконную геометрию.
+        app.launchEnvironment["LUMAVIEW_DISABLE_AUTO_FULLSCREEN"] = "1"
         if let animationReduceMotion {
             app.launchEnvironment["LUMAVIEW_UI_TEST_REDUCE_MOTION"] = animationReduceMotion ? "1" : "0"
         }

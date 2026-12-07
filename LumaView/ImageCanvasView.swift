@@ -313,6 +313,17 @@ struct ImageCanvasView: View {
             }
             .buttonStyle(.plain)
             .padding(.top, 3)
+            // Ассоциации файлов: открываем вкладку настроек «Приложения по умолчанию».
+            Button(action: { LumaSettingsRouter.openDefaultApplications() }) {
+                Text(l.text("defaults.setAsDefault"))
+                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 12)
+                    .frame(height: 32)
+                    .background(Color.white.opacity(0.14), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("canvas.setDefaultApplication")
         }
         .padding(30)
         .accessibilityIdentifier("canvas.welcome")

@@ -158,7 +158,7 @@
 "menu.moveToTrash" = "Move to Trash";
 "button.cancel" = "Cancel";
 "trash.confirmTitle" = "Move this file to Trash?";
-"trash.confirmMessage" = "“%@” will be moved to Trash. You can restore it in Finder. After this first confirmation, pressing Delete moves the current file to Trash immediately. Holding the key will not delete more files. Allow at least 0.8 seconds between deletions.";
+"trash.confirmMessage" = "“%@” will be moved to Trash. You can restore it in Finder.";
 "trash.failed" = "Couldn’t move the file to Trash";
 "trash.selectionChanged" = "The file changed on disk. Review the refreshed preview before moving it to the Trash.";
 
@@ -179,3 +179,23 @@
 "pdf.go" = "Go";
 "update.viewVersion" = "View Version";
 "window.openingBatch" = "Opening %lld new windows…";
+"status.copied" = "Copied to clipboard";
+"button.delete" = "Delete";
+"trash.deletePhotoTitle" = "Delete photo?";
+"trash.deletePhotoMessage" = "“%@” will be moved to Trash. Press Return to delete or Esc to cancel.";
+"defaults.setAsDefault" = "Set as default app for images…";
+"help.title" = "Keyboard shortcuts";
+"help.close" = "Press I or Esc to close";
+"help.key.space" = "Space";
+"help.next" = "Next photo";
+"help.previous" = "Previous photo";
+"help.zoom" = "Zoom in / out";
+"help.fullscreen" = "Toggle full screen / window";
+"help.copy" = "Copy photo to the clipboard";
+"help.trash" = "Delete photo (asks to confirm, then press Return)";
+"help.trashNow" = "Delete photo without asking";
+"help.reveal" = "Close viewer and show the file in Finder";
+"help.info" = "Show / hide this window";
+"help.quit" = "Quit the app";
+"help.trackpad" = "Trackpad";
+"help.gestures" = "Pinch to zoom, scroll to pan, swipe to browse, double-click to fit";

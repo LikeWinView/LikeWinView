@@ -158,7 +158,7 @@
 "menu.moveToTrash" = "휴지통으로 이동";
 "button.cancel" = "취소";
 "trash.confirmTitle" = "이 파일을 휴지통으로 이동할까요?";
-"trash.confirmMessage" = "“%@” 파일이 휴지통으로 이동합니다. Finder에서 복원할 수 있습니다. 이번에 확인한 후에는 Delete 키를 누르면 현재 파일이 바로 휴지통으로 이동합니다. 키를 길게 눌러도 다른 파일은 삭제되지 않습니다. 다음 파일을 삭제하려면 0.8초 이상 기다려야 합니다.";
+"trash.confirmMessage" = "“%@” 파일이 휴지통으로 이동합니다. Finder에서 복원할 수 있습니다.";
 "trash.failed" = "파일을 휴지통으로 이동할 수 없습니다";
 "trash.selectionChanged" = "디스크의 파일이 변경되었습니다. 휴지통으로 이동하기 전에 새로 고친 미리보기를 확인하세요.";
 
@@ -179,3 +179,23 @@
 "pdf.go" = "이동";
 "update.viewVersion" = "새 버전 보기";
 "window.openingBatch" = "새 윈도우 %lld개를 여는 중…";
+"status.copied" = "클립보드에 복사됨";
+"button.delete" = "삭제";
+"trash.deletePhotoTitle" = "사진을 삭제할까요?";
+"trash.deletePhotoMessage" = "“%@” 파일이 휴지통으로 이동합니다. 삭제하려면 Return, 취소하려면 Esc를 누르세요.";
+"defaults.setAsDefault" = "이미지 기본 앱으로 설정…";
+"help.title" = "키보드 단축키";
+"help.close" = "I 또는 Esc를 눌러 닫기";
+"help.key.space" = "스페이스";
+"help.next" = "다음 사진";
+"help.previous" = "이전 사진";
+"help.zoom" = "확대 / 축소";
+"help.fullscreen" = "전체 화면 / 창 전환";
+"help.copy" = "사진을 클립보드에 복사";
+"help.trash" = "사진 삭제(확인 후 Return)";
+"help.trashNow" = "확인 없이 사진 삭제";
+"help.reveal" = "뷰어를 닫고 Finder에서 파일 보기";
+"help.info" = "이 창 표시 / 숨기기";
+"help.quit" = "앱 종료";
+"help.trackpad" = "트랙패드";
+"help.gestures" = "핀치로 확대/축소, 스크롤로 이동, 스와이프로 넘기기, 더블 클릭으로 맞추기";

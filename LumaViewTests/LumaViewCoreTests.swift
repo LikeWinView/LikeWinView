@@ -4,7 +4,7 @@ import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 import XCTest
-@testable import LumaView
+@testable import LikeWinView
 
 final class LumaViewCoreTests: XCTestCase {
     private var directory: URL!
@@ -222,7 +222,10 @@ final class LumaViewCoreTests: XCTestCase {
         for flag: NSEvent.ModifierFlags in [.command, .option, .control, .shift] {
             XCTAssertFalse(window.handleTrashShortcut(try key(flags: flag)))
         }
-        XCTAssertFalse(window.handleTrashShortcut(try key(117)), "Forward Delete is not the requested shortcut")
+        XCTAssertEqual(window.immediateTrashRequests, 0)
+        XCTAssertTrue(window.handleTrashShortcut(try key(117)), "fn + Delete trashes without a confirmation dialog")
+        XCTAssertEqual(window.immediateTrashRequests, 1)
+        XCTAssertEqual(window.trashRequests, 1, "Forward Delete must not open the confirmation dialog")
         XCTAssertFalse(window.handleTrashShortcut(try key(number: window.windowNumber + 1)))
         window.receivesTestKeys = false
         XCTAssertFalse(window.handleTrashShortcut(try key()))
@@ -233,6 +236,52 @@ final class LumaViewCoreTests: XCTestCase {
         XCTAssertFalse(window.handleTrashShortcut(try key()))
         XCTAssertEqual(window.trashRequests, 1)
         XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+    }
+
+    @MainActor
+    func testViewerHotkeysNavigateZoomToggleAndQuit() async throws {
+        let first = directory.appendingPathComponent("a.png"), second = directory.appendingPathComponent("b.png")
+        try makePNG(at: first, width: 8, height: 8); try makePNG(at: second, width: 8, height: 8)
+        let store = ImageBrowserStore()
+        defer { store.cancelPendingWork() }
+        store.open(file: first)
+        try await Self.waitForScan(store)
+        let window = ViewerKeyTestWindow(contentRect: NSRect(x: 0, y: 0, width: 300, height: 200), styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.browser = store
+        window.quitHandler = { window.quitRequests += 1 }
+        window.fullScreenToggleHandler = { window.fullScreenToggles += 1 }
+        defer { window.close() }
+        func key(_ code: UInt16, chars: String = "", flags: NSEvent.ModifierFlags = []) throws -> NSEvent {
+            try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: window.windowNumber,
+                context: nil, characters: chars, charactersIgnoringModifiers: chars, isARepeat: false, keyCode: code))
+        }
+        XCTAssertTrue(window.handleViewerKey(try key(49, chars: " ")), "Space browses forward")
+        XCTAssertEqual(store.selectedURL, second)
+        XCTAssertTrue(window.handleViewerKey(try key(123)), "Left arrow browses back")
+        XCTAssertEqual(store.selectedURL, first)
+        XCTAssertTrue(window.handleViewerKey(try key(124)))
+        XCTAssertEqual(store.selectedURL, second)
+
+        XCTAssertTrue(window.handleViewerKey(try key(24, chars: "=")))
+        XCTAssertGreaterThan(store.zoom, 1)
+        XCTAssertTrue(window.handleViewerKey(try key(27, chars: "-")))
+        XCTAssertEqual(store.zoom, 1, accuracy: 0.0001)
+
+        XCTAssertTrue(window.handleViewerKey(try key(3, chars: "а")), "F works on a Russian layout too")
+        XCTAssertEqual(window.fullScreenToggles, 1)
+
+        XCTAssertTrue(window.handleViewerKey(try key(34, chars: "ш")))
+        XCTAssertTrue(store.isHelpVisible)
+        XCTAssertTrue(window.handleViewerKey(try key(49, chars: " ")), "Help swallows navigation keys")
+        XCTAssertEqual(store.selectedURL, second)
+        XCTAssertTrue(window.handleViewerKey(try key(53)))
+        XCTAssertFalse(store.isHelpVisible)
+        XCTAssertEqual(window.quitRequests, 0, "Esc closes the help before it quits")
+
+        XCTAssertTrue(window.handleViewerKey(try key(53)))
+        XCTAssertEqual(window.quitRequests, 1)
+        XCTAssertFalse(window.handleViewerKey(try key(8, chars: "c", flags: .shift)), "Modified letters are not hotkeys")
     }
 
     override func setUpWithError() throws {
@@ -2893,11 +2942,20 @@ private final class PDFKeyboardTestWindow: LumaDocumentWindow {
 }
 
 @MainActor
+private final class ViewerKeyTestWindow: LumaDocumentWindow {
+    var quitRequests = 0
+    var fullScreenToggles = 0
+    override var isKeyWindow: Bool { true }
+}
+
+@MainActor
 private final class TrashKeyboardTestWindow: LumaDocumentWindow {
     var receivesTestKeys = true
     var trashRequests = 0
     override var isKeyWindow: Bool { receivesTestKeys }
-    override func moveSelectedFileToTrash(_ l: L10n) { trashRequests += 1 }
+    var immediateTrashRequests = 0
+    override func confirmAndMoveSelectedFileToTrash(_ l: L10n) { trashRequests += 1 }
+    override func moveSelectedFileToTrashImmediately(_ l: L10n) { immediateTrashRequests += 1 }
 }
 
 @MainActor

@@ -22,14 +22,16 @@ struct ContentView: View {
     private var l: L10n { L10n(language: language) }
 
     var body: some View {
+        // Фон просмотрщика всегда чёрный, поэтому его содержимое рисуется в тёмной теме независимо от оформления окна.
         viewer
-            .preferredColorScheme(appearance.colorScheme)
+            .environment(\.colorScheme, .dark)
             .environment(\.locale, language.locale)
+            .modifier(SettingsOpenerRegistration())
     }
 
     private var viewer: some View {
         ZStack(alignment: .top) {
-            Color(nsColor: .windowBackgroundColor).ignoresSafeArea()
+            Color.black.ignoresSafeArea()
             ImageCanvasView(browser: browser, l: l, showPDFPagePicker: showPDFPagePicker)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             // An available-update notice is transient chrome. Overlay it so it
@@ -40,6 +42,11 @@ struct ContentView: View {
                 OpeningWindowsMessage(notice: LumaViewWindowRegistry.shared.batchOpenNotice, l: l)
             }
                 .zIndex(1)
+            if browser.isHelpVisible {
+                ShortcutsOverlay(l: l) { browser.isHelpVisible = false }
+                    .zIndex(2)
+                    .transition(.opacity)
+            }
         }
         .onDrop(of: [.fileURL], isTargeted: $isDropTarget, perform: receiveDrop(providers:))
         .onDisappear {
@@ -172,5 +179,79 @@ enum DocumentDrop {
             }
         }
         return Task.isCancelled ? [] : canonicalURLs
+    }
+}
+
+/// Окно «О программе»: что это за приложение и какие есть горячие клавиши. Рисуется поверх изображения,
+/// поэтому одинаково работает и в полноэкранном, и в оконном режиме.
+private struct ShortcutsOverlay: View {
+    let l: L10n
+    let close: () -> Void
+
+    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+
+    private var rows: [(keys: String, text: String)] {
+        [
+            ("\(l.text("help.key.space")) / →", l.text("help.next")),
+            ("←", l.text("help.previous")),
+            ("+ / −", l.text("help.zoom")),
+            ("F", l.text("help.fullscreen")),
+            ("C / ⌘C", l.text("help.copy")),
+            ("⌫", l.text("help.trash")),
+            ("fn + ⌫", l.text("help.trashNow")),
+            ("↩", l.text("help.reveal")),
+            ("I", l.text("help.info")),
+            ("Esc", l.text("help.quit")),
+            (l.text("help.trackpad"), l.text("help.gestures"))
+        ]
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.6).ignoresSafeArea().onTapGesture(perform: close)
+            GeometryReader { geometry in
+                ScrollView(.vertical, showsIndicators: false) {
+                    card.padding(24).frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("help.overlay")
+    }
+
+    private var card: some View {
+        VStack(spacing: 14) {
+            LumaMark(size: 64).accessibilityHidden(true)
+            Text("LikeWinView").font(.system(size: 24, weight: .bold, design: .rounded))
+            if !version.isEmpty {
+                Text(version).font(.caption).foregroundStyle(.secondary)
+            }
+            Text(l.text("about.description"))
+                .font(.callout).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Divider().padding(.vertical, 2)
+            Text(l.text("help.title")).font(.headline)
+            VStack(spacing: 7) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                        Text(row.keys)
+                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .padding(.horizontal, 7).padding(.vertical, 2)
+                            .background(Color.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 5))
+                            .frame(width: 130, alignment: .trailing)
+                        Text(row.text)
+                            .font(.system(size: 13))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            Text(l.text("help.close")).font(.caption).foregroundStyle(.secondary).padding(.top, 4)
+        }
+        .padding(26)
+        .frame(width: 520)
+        .background(Color(white: 0.13), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.12), lineWidth: 1))
+        .onTapGesture {}
     }
 }

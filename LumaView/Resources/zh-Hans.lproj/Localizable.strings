@@ -158,7 +158,7 @@
 "menu.moveToTrash" = "移到废纸篓";
 "button.cancel" = "取消";
 "trash.confirmTitle" = "将此文件移到废纸篓？";
-"trash.confirmMessage" = "“%@”将被移到废纸篓，可在访达中恢复。本次确认后，再按 Delete 键会直接将当前文件移到废纸篓。按住按键不会连续删除。 两次删除至少间隔 0.8 秒。";
+"trash.confirmMessage" = "“%@”将被移到废纸篓，可在访达中恢复。";
 "trash.failed" = "无法将文件移到废纸篓";
 "trash.selectionChanged" = "磁盘上的文件已更改。请先确认刷新后的预览，再移到废纸篓。";
 
@@ -179,3 +179,23 @@
 "pdf.go" = "跳转";
 "update.viewVersion" = "查看新版本";
 "window.openingBatch" = "正在打开 %lld 个新窗口…";
+"status.copied" = "已拷贝到剪贴板";
+"button.delete" = "删除";
+"trash.deletePhotoTitle" = "删除这张照片？";
+"trash.deletePhotoMessage" = "“%@”将被移到废纸篓。按 Return 删除，按 Esc 取消。";
+"defaults.setAsDefault" = "设为图片的默认应用…";
+"help.title" = "键盘快捷键";
+"help.close" = "按 I 或 Esc 关闭";
+"help.key.space" = "空格";
+"help.next" = "下一张照片";
+"help.previous" = "上一张照片";
+"help.zoom" = "放大 / 缩小";
+"help.fullscreen" = "全屏 / 窗口切换";
+"help.copy" = "将照片拷贝到剪贴板";
+"help.trash" = "删除照片（确认后按 Return）";
+"help.trashNow" = "不经确认直接删除照片";
+"help.reveal" = "关闭查看器并在访达中显示文件";
+"help.info" = "显示 / 隐藏此窗口";
+"help.quit" = "退出应用";
+"help.trackpad" = "触控板";
+"help.gestures" = "捏合缩放、滑动平移、轻扫切换、双击适应窗口";

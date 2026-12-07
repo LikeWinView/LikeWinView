@@ -428,6 +428,7 @@ enum ImageBrowserStatus: String, CaseIterable, Sendable {
     case preparingPrint = "status.preparingPrint"
     case printPreparationFailed = "error.printPreparation"
     case previewUnavailable = "canvas.noPreview"
+    case copied = "status.copied"
 }
 
 /// Window-local reading positions, not rendered pages. Only nonzero positions
@@ -496,6 +497,8 @@ final class ImageBrowserStore: ObservableObject {
     @Published private(set) var pdfPageCount = 0
     @Published var zoom: CGFloat = 1
     @Published var keepsStatusVisible = false
+    /// Окно «О программе и горячих клавишах» поверх изображения (клавиша I).
+    @Published var isHelpVisible = false
     @Published private(set) var quarterTurn: QuarterTurn = .zero
     /// A post-mutation invalidation token for the canvas. `Published` sends
     /// `objectWillChange` before it stores a new value; that is suitable for
