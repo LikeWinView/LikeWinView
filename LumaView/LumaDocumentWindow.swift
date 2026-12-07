@@ -37,7 +37,16 @@ class LumaDocumentWindow: NSWindow {
     /// Пользователь не может вернуть тулбар через меню или контекстное меню заголовка.
     override func toggleToolbarShown(_ sender: Any?) {}
 
+    /// Физически зажата ли клавиша fn. Флаг .function у самой клавиши Forward Delete выставляется всегда, поэтому состояние fn берём из flagsChanged.
+    var isFnHeld = false
+
+    override func resignKey() {
+        isFnHeld = false
+        super.resignKey()
+    }
+
     override func sendEvent(_ event: NSEvent) {
+        if event.type == .flagsChanged { isFnHeld = event.modifierFlags.contains(.function) }
         if handleViewerKey(event) { return }
         if handleTrashShortcut(event) { return }
         if handlePDFNavigation(event) { return }
@@ -195,7 +204,7 @@ class LumaDocumentWindow: NSWindow {
 
     // MARK: - Удаление
 
-    /// Backspace — диалог «Удалить фото?» с фокусом на кнопке «Удалить»; fn+Delete (Forward Delete) — без диалога.
+    /// Backspace и Delete (Forward Delete) — диалог «Удалить фото?» с фокусом на кнопке «Удалить»; с зажатой fn (fn + ⌫ или fn + ⌦) — без диалога.
     @discardableResult
     func handleTrashShortcut(_ event: NSEvent) -> Bool {
         guard event.type == .keyDown, event.keyCode == KeyCode.backspace || event.keyCode == KeyCode.forwardDelete,
@@ -207,10 +216,10 @@ class LumaDocumentWindow: NSWindow {
               browser?.canMoveToTrash == true else { return false }
         // Holding Delete must never remove the next image by key repeat.
         if !event.isARepeat {
-            if event.keyCode == KeyCode.backspace {
-                confirmAndMoveSelectedFileToTrash(currentLocalization)
-            } else {
+            if isFnHeld {
                 moveSelectedFileToTrashImmediately(currentLocalization)
+            } else {
+                confirmAndMoveSelectedFileToTrash(currentLocalization)
             }
         }
         return true

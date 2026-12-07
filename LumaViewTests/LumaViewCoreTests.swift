@@ -222,10 +222,15 @@ final class LumaViewCoreTests: XCTestCase {
         for flag: NSEvent.ModifierFlags in [.command, .option, .control, .shift] {
             XCTAssertFalse(window.handleTrashShortcut(try key(flags: flag)))
         }
+        XCTAssertTrue(window.handleTrashShortcut(try key(117)), "Forward Delete behaves like Backspace")
+        XCTAssertEqual(window.trashRequests, 2, "Forward Delete opens the confirmation dialog")
         XCTAssertEqual(window.immediateTrashRequests, 0)
+        window.isFnHeld = true
         XCTAssertTrue(window.handleTrashShortcut(try key(117)), "fn + Delete trashes without a confirmation dialog")
-        XCTAssertEqual(window.immediateTrashRequests, 1)
-        XCTAssertEqual(window.trashRequests, 1, "Forward Delete must not open the confirmation dialog")
+        XCTAssertTrue(window.handleTrashShortcut(try key(51)), "fn + Backspace trashes without a confirmation dialog")
+        XCTAssertEqual(window.immediateTrashRequests, 2)
+        XCTAssertEqual(window.trashRequests, 2)
+        window.isFnHeld = false
         XCTAssertFalse(window.handleTrashShortcut(try key(number: window.windowNumber + 1)))
         window.receivesTestKeys = false
         XCTAssertFalse(window.handleTrashShortcut(try key()))
@@ -234,7 +239,7 @@ final class LumaViewCoreTests: XCTestCase {
         window.contentView = editor
         XCTAssertTrue(window.makeFirstResponder(editor))
         XCTAssertFalse(window.handleTrashShortcut(try key()))
-        XCTAssertEqual(window.trashRequests, 1)
+        XCTAssertEqual(window.trashRequests, 2)
         XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
     }
 
@@ -2952,10 +2957,10 @@ private final class ViewerKeyTestWindow: LumaDocumentWindow {
 private final class TrashKeyboardTestWindow: LumaDocumentWindow {
     var receivesTestKeys = true
     var trashRequests = 0
-    override var isKeyWindow: Bool { receivesTestKeys }
     var immediateTrashRequests = 0
-    override func confirmAndMoveSelectedFileToTrash(_ l: L10n) { trashRequests += 1 }
     override func moveSelectedFileToTrashImmediately(_ l: L10n) { immediateTrashRequests += 1 }
+    override var isKeyWindow: Bool { receivesTestKeys }
+    override func confirmAndMoveSelectedFileToTrash(_ l: L10n) { trashRequests += 1 }
 }
 
 @MainActor
