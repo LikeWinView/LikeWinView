@@ -1,0 +1,181 @@
+"settings.title" = "Ajustes de LikeWinView";
+"app.appearance" = "Aspecto";
+"app.language" = "Idioma";
+"language.automatic" = "Automático";
+"appearance.light" = "Claro";
+"appearance.dark" = "Oscuro";
+"settings.interface" = "Interfaz";
+"settings.updates" = "Actualizaciones";
+"settings.currentVersion" = "Versión actual";
+"settings.updatePrivacy" = "Busca nuevas versiones en GitHub.";
+"about.menu" = "Acerca de LikeWinView";
+"about.description" = "Un visor de imágenes nativo y minimalista para Mac.";
+"about.developer" = "Desarrollador";
+"about.project" = "LikeWinView en GitHub";
+"about.feedback" = "Informar de un problema en GitHub";
+"about.privacy" = "Procesamiento local · Sin cuenta ni seguimiento";
+"about.license" = "Licencia MIT · Tabler Icons";
+"update.available" = "LikeWinView %@ está disponible.";
+"update.about.available" = "Hay una nueva versión disponible: %@";
+"update.menu.available" = "Ver la versión %@";
+"update.menu.check" = "Buscar actualizaciones…";
+"update.check.title" = "Actualización de software";
+"update.check.upToDate" = "Estás usando la última versión de LikeWinView.";
+"update.check.unavailable" = "LikeWinView no ha podido buscar actualizaciones. Inténtalo de nuevo más tarde.";
+"button.downloadUpdate" = "Descargar";
+"button.ok" = "Aceptar";
+"menu.browse" = "Navegación";
+"menu.image" = "Imagen";
+"menu.more" = "Más acciones";
+"menu.openImage" = "Abrir un archivo o una carpeta…";
+"menu.printImage" = "Imprimir imagen…";
+"menu.reveal" = "Mostrar en el Finder";
+"system.menu.file" = "Archivo";
+"system.menu.edit" = "Edición";
+"system.menu.view" = "Visualización";
+"system.menu.window" = "Ventana";
+"system.menu.help" = "Ayuda";
+"button.openImage" = "Abrir archivo o carpeta";
+"dialog.openImage.title" = "Abrir archivo o carpeta";
+"dialog.openImage.action" = "Abrir";
+"error.emptyFolder" = "Esta carpeta no contiene imágenes compatibles.";
+"error.unsupportedFormat" = "Formato de imagen no compatible.";
+"error.noPrintSelection" = "No hay ninguna imagen seleccionada para imprimir.";
+"error.printPreparation" = "No se ha podido preparar esta imagen para imprimirla.";
+"status.preparingPrint" = "Preparando la imagen para imprimir…";
+"toolbar.previous" = "Imagen anterior (←)";
+"toolbar.next" = "Imagen siguiente (→)";
+"toolbar.zoomOut" = "Alejar";
+"toolbar.fit" = "Ajustar a la ventana (⌘0)";
+"toolbar.zoomIn" = "Acercar";
+"toolbar.rotateLeft" = "Girar a la izquierda";
+"toolbar.rotateRight" = "Girar a la derecha";
+"toolbar.info" = "Información de la imagen";
+"toolbar.print" = "Imprimir imagen (⌘P)";
+"command.previous" = "Imagen anterior";
+"command.next" = "Imagen siguiente";
+"command.zoomIn" = "Acercar";
+"command.zoomOut" = "Alejar";
+"command.fit" = "Ajustar a la ventana";
+"command.rotateLeft" = "Girar a la izquierda";
+"command.rotateRight" = "Girar a la derecha";
+"canvas.drop" = "Abre un archivo o una carpeta o arrástralos aquí.";
+"canvas.noPreview" = "No se puede previsualizar esta imagen.";
+"metadata.title" = "Información de la imagen";
+"metadata.fileSection" = "Archivo";
+"metadata.exifSection" = "EXIF";
+"metadata.name" = "Nombre";
+"metadata.format" = "Formato";
+"metadata.dimensions" = "Dimensiones";
+"metadata.fileSize" = "Tamaño del archivo";
+"metadata.capturedAt" = "Fecha de captura";
+"metadata.camera" = "Cámara";
+"metadata.lens" = "Objetivo";
+"metadata.exposure" = "Tiempo de exposición";
+"metadata.aperture" = "Apertura";
+"metadata.iso" = "ISO";
+"metadata.focalLength" = "Distancia focal";
+"metadata.noExif" = "Esta imagen no contiene metadatos EXIF.";
+"system.item.about" = "Acerca de LikeWinView";
+"system.item.services" = "Servicios";
+"system.item.hideApp" = "Ocultar LikeWinView";
+"system.item.hideOthers" = "Ocultar otros";
+"system.item.showAll" = "Mostrar todo";
+"system.item.quit" = "Salir de LikeWinView";
+"system.item.close" = "Cerrar";
+"system.item.save" = "Guardar";
+"system.item.duplicate" = "Duplicar";
+"system.item.rename" = "Renombrar…";
+"system.item.moveTo" = "Trasladar a…";
+"system.item.exportPDF" = "Exportar como PDF…";
+"system.item.print" = "Imprimir…";
+"system.item.undo" = "Deshacer";
+"system.item.redo" = "Rehacer";
+"system.item.cut" = "Cortar";
+"system.item.copy" = "Copiar";
+"system.item.paste" = "Pegar";
+"system.item.pasteMatch" = "Pegar con el mismo estilo";
+"system.item.delete" = "Eliminar";
+"system.item.selectAll" = "Seleccionar todo";
+"system.item.dictation" = "Iniciar dictado…";
+"system.item.emoji" = "Emojis y símbolos";
+"system.item.enterFullScreen" = "Ver a pantalla completa";
+"system.item.exitFullScreen" = "Salir de pantalla completa";
+"system.item.showToolbar" = "Mostrar barra de herramientas";
+"system.item.hideToolbar" = "Ocultar barra de herramientas";
+"system.item.customizeToolbar" = "Personalizar barra de herramientas…";
+"system.item.minimize" = "Minimizar";
+"system.item.zoom" = "Zoom";
+"system.item.bringAllToFront" = "Traer todo al frente";
+"system.item.help" = "Ayuda de LikeWinView";
+"system.item.settings" = "Ajustes…";
+"system.item.showTabBar" = "Mostrar barra de pestañas";
+"system.item.hideTabBar" = "Ocultar barra de pestañas";
+"system.item.showAllTabs" = "Mostrar todas las pestañas";
+
+/* PDF page navigation */
+"pdf.previousPage" = "Página anterior";
+"pdf.nextPage" = "Página siguiente";
+"pdf.pagePosition" = "Página %d de %d";
+"pdf.printPage" = "Imprimir página actual…";
+"metadata.page" = "Página";
+"metadata.pageSize" = "Tamaño de página";
+"settings.general" = "General";
+"settings.defaultApplications" = "Aplicaciones por omisión";
+"defaults.description" = "Elige los formatos de archivo que LikeWinView abrirá por omisión.";
+"defaults.format" = "Formato";
+"defaults.extensions" = "Extensiones";
+"defaults.currentApplication" = "Aplicación actual";
+"defaults.none" = "Sin configurar";
+"defaults.selectImages" = "Elegir imágenes";
+"defaults.clear" = "Borrar selección";
+"defaults.apply" = "Usar por omisión";
+"defaults.installFirst" = "Mueve LikeWinView a Aplicaciones antes de configurarla como aplicación por omisión.";
+"defaults.applied" = "Se han actualizado %d formatos.";
+"defaults.failed" = "No se pudo cambiar: %@. Inténtalo de nuevo o usa Obtener información en Finder.";
+"defaults.cancelled" = "Cancelado. Se conservan los cambios ya realizados.";
+"defaults.finderHint" = "Para cambiar todos los archivos de este tipo: Finder → Obtener información → Abrir con → elige otra app → Cambiar todo…";
+
+"menu.openNewWindows" = "Abrir en ventanas nuevas…";
+
+"menu.keepStatusVisible" = "Mostrar siempre la información del archivo";
+
+"preview.passwordRequired" = "Este PDF requiere una contraseña. Desbloquéalo en Vista Previa.";
+
+"preview.fileTooLarge" = "Este PDF supera el límite de vista previa de 128 MB. Ábrelo en Vista Previa.";
+
+"preview.unreadable" = "No se encuentra el archivo o no se puede leer. Comprueba su ubicación y sus permisos.";
+
+"preview.cannotDecode" = "Este Mac no puede decodificar el archivo, o el archivo está dañado. Prueba a abrirlo en Vista Previa.";
+
+"update.checking" = "Buscando…";
+
+"update.later" = "Más tarde";
+
+"defaults.otherCopy" = "%@ (otra copia)";
+
+/* Move current file to macOS Trash */
+"menu.moveToTrash" = "Trasladar a la papelera";
+"button.cancel" = "Cancelar";
+"trash.confirmTitle" = "¿Trasladar este archivo a la papelera?";
+"trash.confirmMessage" = "«%@» se trasladará a la papelera. Puedes restaurarlo desde el Finder. Tras esta primera confirmación, al pulsar Suprimir se trasladará el archivo actual a la papelera de inmediato. Mantener pulsada la tecla no eliminará más archivos. Espera al menos 0,8 segundos entre eliminaciones.";
+"trash.failed" = "No se ha podido trasladar el archivo a la papelera";
+"trash.selectionChanged" = "El archivo cambió en el disco. Revisa la vista previa actualizada antes de moverlo a la papelera.";
+
+"button.downloadAndQuit" = "Descargar y salir";
+
+"update.quitHint" = "Abre la página de descarga y después cierra LikeWinView y todas las ventanas de visualización. Sustituye la app solo cuando se haya cerrado.";
+
+"update.downloadUnavailable" = "No se ha podido abrir la página de descarga. LikeWinView seguirá abierto. Vuelve a intentarlo.";
+"language.followSystem" = "Seguir el sistema";
+
+"menu.openNewWindowsTitle" = "Abrir en ventanas nuevas";
+"status.indexingFolder" = "Buscando imágenes en esta carpeta…";
+"command.showInformation" = "Mostrar información de la imagen";
+"pdf.goToPage" = "Ir a la página…";
+"pdf.goToPageTitle" = "Ir a la página";
+"pdf.enterPage" = "Introduce un número de página del 1 al %d.";
+"pdf.pageNumber" = "Número de página";
+"pdf.go" = "Ir";
+"update.viewVersion" = "Ver versión";
+"window.openingBatch" = "Abriendo %lld ventanas nuevas…";

@@ -1,0 +1,181 @@
+"settings.title" = "LikeWinView Settings";
+"app.appearance" = "Appearance";
+"app.language" = "Language";
+"language.automatic" = "Automatic";
+"appearance.light" = "Light";
+"appearance.dark" = "Dark";
+"settings.interface" = "Interface";
+"settings.updates" = "Updates";
+"settings.currentVersion" = "Current version";
+"settings.updatePrivacy" = "Checks GitHub for new versions.";
+"about.menu" = "About LikeWinView";
+"about.description" = "A minimal native image viewer for Mac.";
+"about.developer" = "Developer";
+"about.project" = "LikeWinView on GitHub";
+"about.feedback" = "Report an issue on GitHub";
+"about.privacy" = "Local processing · No account or tracking";
+"about.license" = "MIT License · Tabler Icons";
+"update.available" = "LikeWinView %@ is available.";
+"update.about.available" = "A new version is available: %@";
+"update.menu.available" = "View Version %@";
+"update.menu.check" = "Check for Updates…";
+"update.check.title" = "Software Update";
+"update.check.upToDate" = "You’re using the latest version of LikeWinView.";
+"update.check.unavailable" = "LikeWinView could not check for updates. Please try again later.";
+"button.downloadUpdate" = "Download";
+"button.ok" = "OK";
+"menu.browse" = "Browse";
+"menu.image" = "Image";
+"menu.more" = "More actions";
+"menu.openImage" = "Open File or Folder…";
+"menu.printImage" = "Print Image…";
+"menu.reveal" = "Reveal in Finder";
+"system.menu.file" = "File";
+"system.menu.edit" = "Edit";
+"system.menu.view" = "View";
+"system.menu.window" = "Window";
+"system.menu.help" = "Help";
+"button.openImage" = "Open file or folder";
+"dialog.openImage.title" = "Open File or Folder";
+"dialog.openImage.action" = "Open";
+"error.emptyFolder" = "No supported images in this folder.";
+"error.unsupportedFormat" = "Unsupported image format.";
+"error.noPrintSelection" = "No image selected to print.";
+"error.printPreparation" = "Unable to prepare this image for printing.";
+"status.preparingPrint" = "Preparing image for printing…";
+"toolbar.previous" = "Previous image (←)";
+"toolbar.next" = "Next image (→)";
+"toolbar.zoomOut" = "Zoom out";
+"toolbar.fit" = "Fit image (⌘0)";
+"toolbar.zoomIn" = "Zoom in";
+"toolbar.rotateLeft" = "Rotate left";
+"toolbar.rotateRight" = "Rotate right";
+"toolbar.info" = "Image information";
+"toolbar.print" = "Print image (⌘P)";
+"command.previous" = "Previous Image";
+"command.next" = "Next Image";
+"command.zoomIn" = "Zoom In";
+"command.zoomOut" = "Zoom Out";
+"command.fit" = "Fit Image";
+"command.rotateLeft" = "Rotate Left";
+"command.rotateRight" = "Rotate Right";
+"canvas.drop" = "Open or drop a file or folder.";
+"canvas.noPreview" = "Unable to preview this image.";
+"metadata.title" = "Image Information";
+"metadata.fileSection" = "File";
+"metadata.exifSection" = "EXIF";
+"metadata.name" = "Name";
+"metadata.format" = "Format";
+"metadata.dimensions" = "Dimensions";
+"metadata.fileSize" = "File size";
+"metadata.capturedAt" = "Captured";
+"metadata.camera" = "Camera";
+"metadata.lens" = "Lens";
+"metadata.exposure" = "Exposure time";
+"metadata.aperture" = "Aperture";
+"metadata.iso" = "ISO";
+"metadata.focalLength" = "Focal length";
+"metadata.noExif" = "No EXIF metadata in this image.";
+"system.item.about" = "About LikeWinView";
+"system.item.services" = "Services";
+"system.item.hideApp" = "Hide LikeWinView";
+"system.item.hideOthers" = "Hide Others";
+"system.item.showAll" = "Show All";
+"system.item.quit" = "Quit LikeWinView";
+"system.item.close" = "Close";
+"system.item.save" = "Save";
+"system.item.duplicate" = "Duplicate";
+"system.item.rename" = "Rename…";
+"system.item.moveTo" = "Move To…";
+"system.item.exportPDF" = "Export as PDF…";
+"system.item.print" = "Print…";
+"system.item.undo" = "Undo";
+"system.item.redo" = "Redo";
+"system.item.cut" = "Cut";
+"system.item.copy" = "Copy";
+"system.item.paste" = "Paste";
+"system.item.pasteMatch" = "Paste and Match Style";
+"system.item.delete" = "Delete";
+"system.item.selectAll" = "Select All";
+"system.item.dictation" = "Start Dictation…";
+"system.item.emoji" = "Emoji & Symbols";
+"system.item.enterFullScreen" = "Enter Full Screen";
+"system.item.exitFullScreen" = "Exit Full Screen";
+"system.item.showToolbar" = "Show Toolbar";
+"system.item.hideToolbar" = "Hide Toolbar";
+"system.item.customizeToolbar" = "Customize Toolbar…";
+"system.item.minimize" = "Minimize";
+"system.item.zoom" = "Zoom";
+"system.item.bringAllToFront" = "Bring All to Front";
+"system.item.help" = "LikeWinView Help";
+"system.item.settings" = "Settings…";
+"system.item.showTabBar" = "Show Tab Bar";
+"system.item.hideTabBar" = "Hide Tab Bar";
+"system.item.showAllTabs" = "Show All Tabs";
+
+/* PDF page navigation */
+"pdf.previousPage" = "Previous page";
+"pdf.nextPage" = "Next page";
+"pdf.pagePosition" = "Page %d of %d";
+"pdf.printPage" = "Print Current Page…";
+"metadata.page" = "Page";
+"metadata.pageSize" = "Page size";
+"settings.general" = "General";
+"settings.defaultApplications" = "Default Applications";
+"defaults.description" = "Choose which file formats LikeWinView opens by default.";
+"defaults.format" = "Format";
+"defaults.extensions" = "Extensions";
+"defaults.currentApplication" = "Current app";
+"defaults.none" = "Not set";
+"defaults.selectImages" = "Select images";
+"defaults.clear" = "Clear selection";
+"defaults.apply" = "Set as default";
+"defaults.installFirst" = "Move LikeWinView to Applications before setting it as the default app.";
+"defaults.applied" = "Updated %d file formats.";
+"defaults.failed" = "Could not change: %@. Try again or use Finder’s Get Info.";
+"defaults.cancelled" = "Cancelled. Changes already applied have been kept.";
+"defaults.finderHint" = "To change all files of this type: Finder → Get Info → Open with → choose another app → Change All…";
+
+"menu.openNewWindows" = "Open in New Windows…";
+
+"menu.keepStatusVisible" = "Keep File Information Visible";
+
+"preview.passwordRequired" = "This PDF requires a password. Open it in Preview to unlock it.";
+
+"preview.fileTooLarge" = "This PDF exceeds the 128 MB preview limit. Open it in Preview.";
+
+"preview.unreadable" = "This file is missing or cannot be read. Check its location and permissions.";
+
+"preview.cannotDecode" = "This Mac cannot decode the file, or the file is damaged. Try opening it in Preview.";
+
+"update.checking" = "Checking…";
+
+"update.later" = "Later";
+
+"defaults.otherCopy" = "%@ (another copy)";
+
+/* Move current file to macOS Trash */
+"menu.moveToTrash" = "Move to Trash";
+"button.cancel" = "Cancel";
+"trash.confirmTitle" = "Move this file to Trash?";
+"trash.confirmMessage" = "“%@” will be moved to Trash. You can restore it in Finder. After this first confirmation, pressing Delete moves the current file to Trash immediately. Holding the key will not delete more files. Allow at least 0.8 seconds between deletions.";
+"trash.failed" = "Couldn’t move the file to Trash";
+"trash.selectionChanged" = "The file changed on disk. Review the refreshed preview before moving it to the Trash.";
+
+"button.downloadAndQuit" = "Go to Download and Quit";
+
+"update.quitHint" = "Opens the download page, then quits LikeWinView and closes all viewing windows. Replace the app only after it has quit.";
+
+"update.downloadUnavailable" = "The download page could not be opened. LikeWinView will stay open. Please try again.";
+"language.followSystem" = "Follow System";
+
+"menu.openNewWindowsTitle" = "Open in New Windows";
+"status.indexingFolder" = "Finding images in this folder…";
+"command.showInformation" = "Show Image Information";
+"pdf.goToPage" = "Go to Page…";
+"pdf.goToPageTitle" = "Go to Page";
+"pdf.enterPage" = "Enter a page number from 1 to %d.";
+"pdf.pageNumber" = "Page number";
+"pdf.go" = "Go";
+"update.viewVersion" = "View Version";
+"window.openingBatch" = "Opening %lld new windows…";

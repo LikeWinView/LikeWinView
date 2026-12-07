@@ -1,0 +1,181 @@
+"settings.title" = "LikeWinView 设置";
+"app.appearance" = "外观";
+"app.language" = "语言";
+"language.automatic" = "跟随系统";
+"appearance.light" = "浅色";
+"appearance.dark" = "深色";
+"settings.interface" = "界面";
+"settings.updates" = "更新";
+"settings.currentVersion" = "当前版本";
+"settings.updatePrivacy" = "从 GitHub 检查新版本。";
+"about.menu" = "关于 LikeWinView";
+"about.description" = "一款极简的Mac原生看图软件。";
+"about.developer" = "开发者";
+"about.project" = "在 GitHub 查看 LikeWinView";
+"about.feedback" = "在 GitHub 反馈问题";
+"about.privacy" = "本机处理 · 无账号、无跟踪";
+"about.license" = "MIT 开源许可 · Tabler Icons";
+"update.available" = "LikeWinView %@ 已可更新。";
+"update.about.available" = "有新版本啦：%@";
+"update.menu.available" = "查看新版本 %@";
+"update.menu.check" = "检查更新…";
+"update.check.title" = "软件更新";
+"update.check.upToDate" = "你正在使用 LikeWinView 的最新版本。";
+"update.check.unavailable" = "暂时无法检查更新，请稍后再试。";
+"button.downloadUpdate" = "去下载";
+"button.ok" = "好";
+"menu.browse" = "浏览";
+"menu.image" = "图像";
+"menu.more" = "更多操作";
+"menu.openImage" = "打开文件或文件夹…";
+"menu.printImage" = "打印图片…";
+"menu.reveal" = "在访达中显示";
+"system.menu.file" = "文件";
+"system.menu.edit" = "编辑";
+"system.menu.view" = "显示";
+"system.menu.window" = "窗口";
+"system.menu.help" = "帮助";
+"button.openImage" = "打开文件或文件夹";
+"dialog.openImage.title" = "打开文件或文件夹";
+"dialog.openImage.action" = "打开";
+"error.emptyFolder" = "此文件夹中没有可浏览的图片。";
+"error.unsupportedFormat" = "不支持此图片格式。";
+"error.noPrintSelection" = "没有可打印的图片。";
+"error.printPreparation" = "无法准备这张图片用于打印。";
+"status.preparingPrint" = "正在准备打印图片…";
+"toolbar.previous" = "上一张（←）";
+"toolbar.next" = "下一张（→）";
+"toolbar.zoomOut" = "缩小";
+"toolbar.fit" = "适合窗口（⌘0）";
+"toolbar.zoomIn" = "放大";
+"toolbar.rotateLeft" = "向左旋转";
+"toolbar.rotateRight" = "向右旋转";
+"toolbar.info" = "图片信息";
+"toolbar.print" = "打印图片（⌘P）";
+"command.previous" = "上一张";
+"command.next" = "下一张";
+"command.zoomIn" = "放大";
+"command.zoomOut" = "缩小";
+"command.fit" = "适合窗口";
+"command.rotateLeft" = "向左旋转";
+"command.rotateRight" = "向右旋转";
+"canvas.drop" = "打开文件或文件夹，也可拖到这里。";
+"canvas.noPreview" = "无法预览这张图片。";
+"metadata.title" = "图片信息";
+"metadata.fileSection" = "文件";
+"metadata.exifSection" = "EXIF";
+"metadata.name" = "名称";
+"metadata.format" = "格式";
+"metadata.dimensions" = "尺寸";
+"metadata.fileSize" = "文件大小";
+"metadata.capturedAt" = "拍摄时间";
+"metadata.camera" = "相机";
+"metadata.lens" = "镜头";
+"metadata.exposure" = "曝光时间";
+"metadata.aperture" = "光圈";
+"metadata.iso" = "ISO";
+"metadata.focalLength" = "焦距";
+"metadata.noExif" = "这张图片不含 EXIF 信息。";
+"system.item.about" = "关于 LikeWinView";
+"system.item.services" = "服务";
+"system.item.hideApp" = "隐藏 LikeWinView";
+"system.item.hideOthers" = "隐藏其他";
+"system.item.showAll" = "显示全部";
+"system.item.quit" = "退出 LikeWinView";
+"system.item.close" = "关闭";
+"system.item.save" = "存储";
+"system.item.duplicate" = "复制";
+"system.item.rename" = "重命名…";
+"system.item.moveTo" = "移动到…";
+"system.item.exportPDF" = "导出为 PDF…";
+"system.item.print" = "打印…";
+"system.item.undo" = "撤销";
+"system.item.redo" = "重做";
+"system.item.cut" = "剪切";
+"system.item.copy" = "拷贝";
+"system.item.paste" = "粘贴";
+"system.item.pasteMatch" = "粘贴并匹配样式";
+"system.item.delete" = "删除";
+"system.item.selectAll" = "全选";
+"system.item.dictation" = "开始听写…";
+"system.item.emoji" = "表情与符号";
+"system.item.enterFullScreen" = "进入全屏幕";
+"system.item.exitFullScreen" = "退出全屏幕";
+"system.item.showToolbar" = "显示工具栏";
+"system.item.hideToolbar" = "隐藏工具栏";
+"system.item.customizeToolbar" = "自定工具栏…";
+"system.item.minimize" = "最小化";
+"system.item.zoom" = "缩放";
+"system.item.bringAllToFront" = "全部置于最前";
+"system.item.help" = "LikeWinView 帮助";
+"system.item.settings" = "设置…";
+"system.item.showTabBar" = "显示标签页栏";
+"system.item.hideTabBar" = "隐藏标签页栏";
+"system.item.showAllTabs" = "显示所有标签页";
+
+/* PDF page navigation */
+"pdf.previousPage" = "上一页";
+"pdf.nextPage" = "下一页";
+"pdf.pagePosition" = "第 %d / %d 页";
+"pdf.printPage" = "打印当前页…";
+"metadata.page" = "页码";
+"metadata.pageSize" = "页面尺寸";
+"settings.general" = "通用";
+"settings.defaultApplications" = "默认应用";
+"defaults.description" = "选择默认使用 LikeWinView 打开的文件格式。";
+"defaults.format" = "文件格式";
+"defaults.extensions" = "扩展名";
+"defaults.currentApplication" = "当前应用";
+"defaults.none" = "未设置";
+"defaults.selectImages" = "全选图片";
+"defaults.clear" = "清除选择";
+"defaults.apply" = "设为默认";
+"defaults.installFirst" = "请先将 LikeWinView 移至“应用程序”，再设置默认应用。";
+"defaults.applied" = "已设置 %d 种文件格式。";
+"defaults.failed" = "未能设置：%@。请重试，或在访达的“显示简介”中修改。";
+"defaults.cancelled" = "已取消，已经完成的修改会保留。";
+"defaults.finderHint" = "更改此类文件的默认应用：访达 → 显示简介 → 打开方式 → 选择其他应用 → 全部更改…";
+
+"menu.openNewWindows" = "在新窗口中打开…";
+
+"menu.keepStatusVisible" = "始终显示文件信息";
+
+"preview.passwordRequired" = "此 PDF 需要密码，请使用“预览”解锁。";
+
+"preview.fileTooLarge" = "此 PDF 超过 128 MB 预览上限，请使用“预览”打开。";
+
+"preview.unreadable" = "文件不存在或无法读取，请检查位置和访问权限。";
+
+"preview.cannotDecode" = "此 Mac 无法解码该文件，或文件已损坏。请尝试使用“预览”打开。";
+
+"update.checking" = "正在检查…";
+
+"update.later" = "稍后";
+
+"defaults.otherCopy" = "%@（另一副本）";
+
+/* Move current file to macOS Trash */
+"menu.moveToTrash" = "移到废纸篓";
+"button.cancel" = "取消";
+"trash.confirmTitle" = "将此文件移到废纸篓？";
+"trash.confirmMessage" = "“%@”将被移到废纸篓，可在访达中恢复。本次确认后，再按 Delete 键会直接将当前文件移到废纸篓。按住按键不会连续删除。 两次删除至少间隔 0.8 秒。";
+"trash.failed" = "无法将文件移到废纸篓";
+"trash.selectionChanged" = "磁盘上的文件已更改。请先确认刷新后的预览，再移到废纸篓。";
+
+"button.downloadAndQuit" = "前往下载并退出";
+
+"update.quitHint" = "打开下载页面后退出 LikeWinView，并关闭所有浏览窗口。请在应用退出后再覆盖安装。";
+
+"update.downloadUnavailable" = "无法打开下载页面。LikeWinView 会保持运行，请稍后重试。";
+"language.followSystem" = "跟随系统";
+
+"menu.openNewWindowsTitle" = "在新窗口中打开";
+"status.indexingFolder" = "正在查找文件夹中的图片…";
+"command.showInformation" = "显示图片信息";
+"pdf.goToPage" = "跳转到页面…";
+"pdf.goToPageTitle" = "跳转到页面";
+"pdf.enterPage" = "请输入 1 到 %d 之间的页码。";
+"pdf.pageNumber" = "页码";
+"pdf.go" = "跳转";
+"update.viewVersion" = "查看新版本";
+"window.openingBatch" = "正在打开 %lld 个新窗口…";
