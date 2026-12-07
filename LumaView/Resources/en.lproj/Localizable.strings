@@ -183,7 +183,6 @@
 "button.delete" = "Delete";
 "trash.deletePhotoTitle" = "Delete photo?";
 "trash.deletePhotoMessage" = "“%@” will be moved to Trash. Press Return to delete or Esc to cancel.";
-"defaults.setAsDefault" = "Set as default app for images…";
 "help.title" = "Keyboard shortcuts";
 "help.close" = "Press I or Esc to close";
 "help.key.space" = "Space";

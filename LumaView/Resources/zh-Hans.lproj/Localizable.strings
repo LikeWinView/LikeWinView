@@ -183,7 +183,6 @@
 "button.delete" = "删除";
 "trash.deletePhotoTitle" = "删除这张照片？";
 "trash.deletePhotoMessage" = "“%@”将被移到废纸篓。按 Return 删除，按 Esc 取消。";
-"defaults.setAsDefault" = "设为图片的默认应用…";
 "help.title" = "键盘快捷键";
 "help.close" = "按 I 或 Esc 关闭";
 "help.key.space" = "空格";

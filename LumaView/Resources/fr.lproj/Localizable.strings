@@ -183,7 +183,6 @@
 "button.delete" = "Supprimer";
 "trash.deletePhotoTitle" = "Supprimer la photo ?";
 "trash.deletePhotoMessage" = "« %@ » sera placé dans la corbeille. Appuyez sur Retour pour supprimer ou sur Échap pour annuler.";
-"defaults.setAsDefault" = "Définir comme app par défaut pour les images…";
 "help.title" = "Raccourcis clavier";
 "help.close" = "Appuyez sur I ou Échap pour fermer";
 "help.key.space" = "Espace";

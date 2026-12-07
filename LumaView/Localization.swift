@@ -37,7 +37,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         "system.item.close", "system.item.save", "system.item.duplicate", "system.item.rename", "system.item.moveTo", "system.item.exportPDF", "system.item.print",
         "system.item.undo", "system.item.redo", "system.item.cut", "system.item.copy", "system.item.paste", "system.item.pasteMatch", "system.item.delete", "system.item.selectAll", "system.item.dictation", "system.item.emoji",
         "system.item.enterFullScreen", "system.item.exitFullScreen", "system.item.showToolbar", "system.item.hideToolbar", "system.item.customizeToolbar", "system.item.minimize", "system.item.zoom", "system.item.bringAllToFront", "system.item.help",
-        "button.openImage", "status.copied", "button.delete", "trash.deletePhotoTitle", "trash.deletePhotoMessage", "defaults.setAsDefault",
+        "button.openImage", "status.copied", "button.delete", "trash.deletePhotoTitle", "trash.deletePhotoMessage",
         "help.title", "help.close", "help.key.space", "help.next", "help.previous", "help.zoom", "help.fullscreen", "help.copy",
         "help.trash", "help.trashNow", "help.reveal", "help.info", "help.quit", "help.trackpad", "help.gestures",
         "dialog.openImage.title", "dialog.openImage.action",

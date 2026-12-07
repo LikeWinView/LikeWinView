@@ -183,7 +183,6 @@
 "button.delete" = "Eliminar";
 "trash.deletePhotoTitle" = "¿Eliminar la foto?";
 "trash.deletePhotoMessage" = "«%@» se trasladará a la papelera. Pulsa Intro para eliminar o Esc para cancelar.";
-"defaults.setAsDefault" = "Usar como app predeterminada para imágenes…";
 "help.title" = "Atajos de teclado";
 "help.close" = "Pulsa I o Esc para cerrar";
 "help.key.space" = "Espacio";

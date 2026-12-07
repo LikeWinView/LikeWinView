@@ -183,7 +183,6 @@
 "button.delete" = "삭제";
 "trash.deletePhotoTitle" = "사진을 삭제할까요?";
 "trash.deletePhotoMessage" = "“%@” 파일이 휴지통으로 이동합니다. 삭제하려면 Return, 취소하려면 Esc를 누르세요.";
-"defaults.setAsDefault" = "이미지 기본 앱으로 설정…";
 "help.title" = "키보드 단축키";
 "help.close" = "I 또는 Esc를 눌러 닫기";
 "help.key.space" = "스페이스";

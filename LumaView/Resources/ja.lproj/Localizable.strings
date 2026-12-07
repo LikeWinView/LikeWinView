@@ -183,7 +183,6 @@
 "button.delete" = "削除";
 "trash.deletePhotoTitle" = "写真を削除しますか？";
 "trash.deletePhotoMessage" = "「%@」をゴミ箱に移動します。Return で削除、Esc でキャンセルします。";
-"defaults.setAsDefault" = "画像のデフォルトアプリに設定…";
 "help.title" = "キーボードショートカット";
 "help.close" = "I または Esc で閉じる";
 "help.key.space" = "スペース";

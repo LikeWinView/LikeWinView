@@ -183,7 +183,6 @@
 "button.delete" = "Удалить";
 "trash.deletePhotoTitle" = "Удалить фото?";
 "trash.deletePhotoMessage" = "Файл «%@» будет перемещён в Корзину. Нажмите Return, чтобы удалить, или Esc для отмены.";
-"defaults.setAsDefault" = "Назначить программой по умолчанию для изображений…";
 "help.title" = "Горячие клавиши";
 "help.close" = "Нажмите I или Esc, чтобы закрыть";
 "help.key.space" = "Пробел";

@@ -1,57 +1,6 @@
 import AppKit
 import SwiftUI
 
-/// Открывает окно настроек сразу на вкладке «Приложения по умолчанию» (кнопка на приветственном экране).
-@MainActor
-enum LumaSettingsRouter {
-    static let defaultApplicationsRequested = Notification.Name("com.lumaview.settings.defaultApplicationsRequested")
-    private static var isDefaultApplicationsRequested = false
-
-    static func openDefaultApplications() {
-        isDefaultApplicationsRequested = true
-        openSettingsWindow()
-        // Окно настроек может уже существовать и не вызвать onAppear, поэтому дополнительно шлём уведомление.
-        DispatchQueue.main.async { NotificationCenter.default.post(name: defaultApplicationsRequested, object: nil) }
-    }
-
-    static func consumeDefaultApplicationsRequest() -> Bool {
-        defer { isDefaultApplicationsRequested = false }
-        return isDefaultApplicationsRequested
-    }
-
-    /// На macOS 14+ открыть сцену Settings можно только через `openSettings` из SwiftUI-окружения;
-    /// `ContentView` регистрирует это действие здесь. На macOS 12–13 работает селектор.
-    static var opener: (() -> Void)?
-
-    private static func openSettingsWindow() {
-        if let opener {
-            opener()
-            return
-        }
-        for name in ["showSettingsWindow:", "showPreferencesWindow:"] where NSApp.sendAction(Selector(name), to: nil, from: nil) { return }
-    }
-}
-
-/// Передаёт в `LumaSettingsRouter` действие `openSettings` (macOS 14+).
-struct SettingsOpenerRegistration: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(macOS 14.0, *) {
-            content.modifier(Modern())
-        } else {
-            content
-        }
-    }
-
-    @available(macOS 14.0, *)
-    private struct Modern: ViewModifier {
-        @Environment(\.openSettings) private var openSettings
-
-        func body(content: Content) -> some View {
-            content.onAppear { LumaSettingsRouter.opener = { openSettings() } }
-        }
-    }
-}
-
 /// Keep navigation in the content view: Settings promotes a TabView to a
 /// tall icon toolbar, even when its tabs only have text labels.
 struct LumaSettingsView: View {
@@ -105,10 +54,6 @@ struct LumaSettingsView: View {
         .preferredColorScheme(appearance.colorScheme)
         .environment(\.locale, language.locale)
         .navigationTitle(l.text("settings.title"))
-        .onAppear { if LumaSettingsRouter.consumeDefaultApplicationsRequest() { tab = 1 } }
-        .onReceive(NotificationCenter.default.publisher(for: LumaSettingsRouter.defaultApplicationsRequested)) { _ in
-            if LumaSettingsRouter.consumeDefaultApplicationsRequest() { tab = 1 }
-        }
     }
 
     private var generalSettings: some View {

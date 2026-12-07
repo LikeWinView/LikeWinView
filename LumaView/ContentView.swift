@@ -26,7 +26,6 @@ struct ContentView: View {
         viewer
             .environment(\.colorScheme, .dark)
             .environment(\.locale, language.locale)
-            .modifier(SettingsOpenerRegistration())
     }
 
     private var viewer: some View {
