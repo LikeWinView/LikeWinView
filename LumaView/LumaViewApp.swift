@@ -975,6 +975,8 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
             self?.perform(.toggleFullScreen, localization: Self.currentLocalization)
         }
         window.toolbar = makeToolbar()
+        // Тулбар в заголовке окна не показываем никогда, даже если приложение открыто без файла.
+        window.toolbar?.isVisible = false
         addBrandTitlebarAccessory(to: window)
         applyWindowPreferences(
             localization: Self.currentLocalization,
@@ -1090,9 +1092,9 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         window.toggleFullScreen(nil)
     }
 
-    /// В полноэкранном режиме не показываем ни тулбар, ни заголовок с логотипом.
+    /// В полноэкранном режиме не показываем заголовок с логотипом. Тулбар скрыт всегда.
     private func setWindowChromeHidden(_ hidden: Bool) {
-        window?.toolbar?.isVisible = !hidden
+        window?.toolbar?.isVisible = false
         window?.titlebarAccessoryViewControllers.forEach { $0.isHidden = hidden }
     }
 

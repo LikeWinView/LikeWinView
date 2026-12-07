@@ -34,6 +34,9 @@ class LumaDocumentWindow: NSWindow {
     private var pasteboardProvider: ImagePasteboardProvider?
     private var copyNoticeTask: Task<Void, Never>?
 
+    /// Пользователь не может вернуть тулбар через меню или контекстное меню заголовка.
+    override func toggleToolbarShown(_ sender: Any?) {}
+
     override func sendEvent(_ event: NSEvent) {
         if handleViewerKey(event) { return }
         if handleTrashShortcut(event) { return }
