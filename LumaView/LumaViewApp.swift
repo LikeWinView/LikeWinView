@@ -921,6 +921,10 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
     private var sizedDocumentOrientation: Bool?
     private var sizedDocumentPixelSize: CGSize?
     private var isFullScreenTransitionInProgress = false
+    /// Автоматический вход в полный экран идёт по своей анимации: без показа окна в оконном размере.
+    private var isAutoEnteringFullScreen = false
+    /// Окно с файлом создаётся прозрачным и проявляется уже внутри полноэкранного пространства.
+    private var isHiddenForAutoFullScreen = false
     /// Просмотрщик сам уходит в полный экран только один раз для окна: после выхода по клавише F окно остаётся оконным.
     private var hasAutoEnteredFullScreen = false
     private static let autoFullScreenDisabled = ProcessInfo.processInfo.environment["LUMAVIEW_DISABLE_AUTO_FULLSCREEN"] == "1"
@@ -944,6 +948,11 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         // Фон просмотрщика чёрный, чтобы по краям вписанного изображения не было белых полос.
         window.backgroundColor = .black
         window.collectionBehavior.insert(.fullScreenPrimary)
+        if documentURL != nil, !Self.autoFullScreenDisabled {
+            // Не показываем промежуточное окно: оно станет видимым, когда начнётся переход в полный экран.
+            window.alphaValue = 0
+            isHiddenForAutoFullScreen = true
+        }
         window.isReleasedWhenClosed = false
         window.isRestorable = false
         window.titleVisibility = .hidden
@@ -1046,6 +1055,29 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         NSApplication.shared.activate(ignoringOtherApps: true)
         LumaViewWindowRegistry.shared.activate(browser)
         enterFullScreenForDocumentIfNeeded()
+        if isHiddenForAutoFullScreen {
+            // Страховка: если файл не открылся (или сканирование папки затянулось), окно всё равно должно появиться.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.revealWindowIfHidden() }
+        }
+    }
+
+    private func revealWindowIfHidden() {
+        guard isHiddenForAutoFullScreen else { return }
+        isHiddenForAutoFullScreen = false
+        window?.alphaValue = 1
+    }
+
+    /// Свой переход в полный экран: окно сразу занимает весь экран, а не растёт из оконного размера.
+    func customWindowsToEnterFullScreen(for window: NSWindow) -> [NSWindow]? {
+        isAutoEnteringFullScreen ? [window] : nil
+    }
+
+    func window(_ window: NSWindow, startCustomAnimationToEnterFullScreenWithDuration duration: TimeInterval) {
+        // Сначала убираем заголовок окна (стиль полного экрана), потом растягиваем и только затем показываем окно.
+        window.styleMask.insert(.fullScreen)
+        if let screen = window.screen ?? NSScreen.main { window.setFrame(screen.frame, display: true) }
+        revealWindowIfHidden()
+        isAutoEnteringFullScreen = false
     }
 
     /// Окно с изображением открывается на весь экран; приветственное окно без файла остаётся оконным.
@@ -1054,6 +1086,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
               let window, window.isVisible, !window.isMiniaturized,
               !window.styleMask.contains(.fullScreen), !isFullScreenTransitionInProgress else { return }
         hasAutoEnteredFullScreen = true
+        isAutoEnteringFullScreen = true
         window.toggleFullScreen(nil)
     }
 
@@ -1230,6 +1263,8 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
     }
 
     func windowDidFailToEnterFullScreen(_ window: NSWindow) {
+        isAutoEnteringFullScreen = false
+        revealWindowIfHidden()
         setWindowChromeHidden(false)
         finishFullScreenTransition()
     }
