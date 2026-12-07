@@ -141,10 +141,10 @@ struct LumaSettingsView: View {
                     Text(installedVersion).foregroundStyle(.secondary)
                     Spacer(minLength: 12)
                     if updateChecker.isChecking { ProgressView().controlSize(.small) }
-                    Button(l.text(updateChecker.isChecking ? "update.checking" : "update.menu.check")) {
-                        Task { await updateChecker.checkForUpdate(force: true, announceResult: true) }
-                    }
-                    .accessibilityIdentifier("settings.checkForUpdates")
+                    // Button(l.text(updateChecker.isChecking ? "update.checking" : "update.menu.check")) {
+                    //     Task { await updateChecker.checkForUpdate(force: true, announceResult: true) }
+                    // }
+                    // .accessibilityIdentifier("settings.checkForUpdates")
                 }
                 if let update = updateChecker.availableUpdate {
                     HStack {

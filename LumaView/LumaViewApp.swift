@@ -1032,9 +1032,9 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         refreshTitle()
         // XCTest supplies this flag so UI coverage stays offline, deterministic and
         // independent of GitHub availability. Normal launches retain the update check.
-        if ProcessInfo.processInfo.environment["LUMAVIEW_DISABLE_UPDATE_CHECK"] != "1" {
-            Task { await updateChecker.checkForUpdate() }
-        }
+        // if ProcessInfo.processInfo.environment["LUMAVIEW_DISABLE_UPDATE_CHECK"] != "1" {
+        //     Task { await updateChecker.checkForUpdate() }
+        // }
     }
 
     required init?(coder: NSCoder) { nil }
@@ -1749,10 +1749,10 @@ struct LumaViewApp: App {
 
             // Preserve macOS Help and its command search; these are extra app links.
             CommandGroup(after: .help) {
-                Button(l.text("update.menu.check")) {
-                    Task { await updateChecker.checkForUpdate(force: true, announceResult: true) }
-                }
-                .disabled(updateChecker.isChecking)
+                // Button(l.text("update.menu.check")) {
+                //     Task { await updateChecker.checkForUpdate(force: true, announceResult: true) }
+                // }
+                // .disabled(updateChecker.isChecking)
                 if let update = updateChecker.availableUpdate {
                     Button(l.text("update.menu.available", update.version)) {
                         updateChecker.openDownloadPage()
