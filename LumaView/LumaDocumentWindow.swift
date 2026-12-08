@@ -196,8 +196,9 @@ class LumaDocumentWindow: NSWindow {
     }
 
     /// Скрываем Dock и строку меню только пока окно в полном экране и активно: настройки Dock и меню нужны остальным окнам приложения.
+    /// Пока на окне показан диалог (sheet), ключевым становится он, а не окно, — но Dock и меню при этом должны оставаться скрытыми.
     func updatePresentationOptions(isClosing: Bool = false) {
-        let shouldHide = isPseudoFullScreen && isKeyWindow && !isClosing
+        let shouldHide = isPseudoFullScreen && (isKeyWindow || attachedSheet != nil) && !isClosing
         let options: NSApplication.PresentationOptions = shouldHide ? [.hideDock, .hideMenuBar] : []
         if NSApp.presentationOptions != options { NSApp.presentationOptions = options }
     }
