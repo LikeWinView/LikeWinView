@@ -1097,8 +1097,16 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
 
     /// В полноэкранном режиме не показываем заголовок с логотипом. Тулбар скрыт всегда.
     private func setWindowChromeHidden(_ hidden: Bool) {
-        window?.toolbar?.isVisible = false
-        window?.titlebarAccessoryViewControllers.forEach { $0.isHidden = hidden }
+        guard let window else { return }
+        window.toolbar?.isVisible = false
+        // При смене styleMask (borderless <-> titled) AppKit пересоздаёт titlebar, и прежний accessory перестаёт отображаться.
+        // Поэтому вместо переключения isHidden удаляем accessory и при возврате из полного экрана создаём заново.
+        while !window.titlebarAccessoryViewControllers.isEmpty { window.removeTitlebarAccessoryViewController(at: 0) }
+        guard !hidden else { return }
+        window.titleVisibility = .hidden
+        window.toolbarStyle = .unified
+        addBrandTitlebarAccessory(to: window)
+        window.toolbar?.isVisible = false
     }
 
     var canBecomeDocumentWindow: Bool {
