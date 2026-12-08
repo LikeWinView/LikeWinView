@@ -1565,17 +1565,19 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
 @MainActor
 private final class LumaBrandTitlebarView: NSView {
     private static let size = NSSize(width: 160, height: 30)
+    private static let markSide: CGFloat = 18
+    private let mark = NSImageView()
 
     init() {
         super.init(frame: NSRect(origin: .zero, size: Self.size))
         wantsLayer = true
         layer?.backgroundColor = NSColor.clear.cgColor
 
-        let mark = NSImageView()
         mark.image = NSImage(named: "LumaLogo")
         mark.imageScaling = .scaleProportionallyUpOrDown
         mark.imageAlignment = .alignCenter
         mark.isEditable = false
+        mark.wantsLayer = true
         mark.translatesAutoresizingMaskIntoConstraints = false
         addSubview(mark)
 
@@ -1596,8 +1598,8 @@ private final class LumaBrandTitlebarView: NSView {
         NSLayoutConstraint.activate([
             mark.leadingAnchor.constraint(equalTo: leadingAnchor),
             mark.centerYAnchor.constraint(equalTo: centerYAnchor),
-            mark.widthAnchor.constraint(equalToConstant: 18),
-            mark.heightAnchor.constraint(equalToConstant: 18),
+            mark.widthAnchor.constraint(equalToConstant: Self.markSide),
+            mark.heightAnchor.constraint(equalToConstant: Self.markSide),
             title.leadingAnchor.constraint(equalTo: mark.trailingAnchor, constant: 7),
             title.centerYAnchor.constraint(equalTo: centerYAnchor),
             title.trailingAnchor.constraint(equalTo: trailingAnchor),
@@ -1612,6 +1614,16 @@ private final class LumaBrandTitlebarView: NSView {
     override var isOpaque: Bool { false }
 
     override var intrinsicContentSize: NSSize { Self.size }
+
+    override func layout() {
+        super.layout()
+        // The titlebar loads the square asset directly, so it needs the same
+        // squircle mask as LumaMark. The layer exists only after layout.
+        guard let layer = mark.layer, mark.bounds.width > 0 else { return }
+        layer.masksToBounds = true
+        layer.cornerCurve = .continuous
+        layer.cornerRadius = mark.bounds.width * LumaMark.cornerRadiusRatio
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         // Intentionally avoid super: no titlebar control background is painted.

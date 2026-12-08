@@ -117,7 +117,11 @@ private struct OpeningWindowsMessage: View {
 
 /// Displays the one canonical LumaView logo asset. It is intentionally not
 /// re-drawn in SwiftUI, so every placement shares the approved mark exactly.
+/// The asset is a full square; this mask matches the macOS app icon squircle.
 struct LumaMark: View {
+    /// Continuous corner radius as a fraction of the side, matching the system icon mask.
+    static let cornerRadiusRatio: CGFloat = 0.2237
+
     let size: CGFloat
 
     init(size: CGFloat = 18) {
@@ -131,6 +135,7 @@ struct LumaMark: View {
             .interpolation(.high)
             .scaledToFit()
             .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * Self.cornerRadiusRatio, style: .continuous))
             .accessibilityLabel("LikeWinView")
     }
 }
