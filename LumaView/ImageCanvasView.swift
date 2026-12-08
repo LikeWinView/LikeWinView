@@ -255,6 +255,7 @@ struct ImageCanvasView: View {
                             height: layout.canvasSize.height,
                             alignment: .center
                         )
+                        .background(ImagePanRegion(zoom: browser.zoom * gestureScale).accessibilityHidden(true))
                         .gesture(
                             MagnificationGesture()
                                 .updating($gestureScale) { value, state, _ in state = value }
@@ -564,5 +565,95 @@ private struct StatusHoverRegion: NSViewRepresentable {
         }
         override func mouseEntered(with event: NSEvent) { onHover(true) }
         override func mouseExited(with event: NSEvent) { onHover(false) }
+    }
+}
+
+/// Hand-tool panning for an image larger than its viewport, as in Photos.
+/// The view stays transparent to hit-testing so SwiftUI keeps double-click and
+/// pinch gestures; drags are observed through a window-local event monitor.
+private struct ImagePanRegion: NSViewRepresentable {
+    var zoom: CGFloat
+    func makeNSView(context: Context) -> PanView { PanView() }
+    func updateNSView(_ view: PanView, context: Context) { view.refreshCursor() }
+
+    final class PanView: NSView {
+        private var monitor: Any?
+        private var observers: [NSObjectProtocol] = []
+        private var dragStart: (location: NSPoint, origin: NSPoint)?
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            detach()
+            guard window != nil, let scrollView = enclosingScrollView else { return }
+            monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .leftMouseDragged, .leftMouseUp]) { [weak self] event in
+                self?.handle(event)
+                return event
+            }
+            let center = NotificationCenter.default
+            for (name, object) in [(NSView.frameDidChangeNotification, scrollView as NSView), (NSView.frameDidChangeNotification, self as NSView)] {
+                object.postsFrameChangedNotifications = true
+                observers.append(center.addObserver(forName: name, object: object, queue: .main) { [weak self] _ in self?.refreshCursor() })
+            }
+            refreshCursor()
+        }
+
+        private func detach() {
+            if let monitor { NSEvent.removeMonitor(monitor) }
+            monitor = nil
+            observers.forEach(NotificationCenter.default.removeObserver)
+            observers = []
+            if dragStart != nil { NSCursor.pop() }
+            dragStart = nil
+        }
+
+        private var canPan: Bool {
+            guard let scrollView = enclosingScrollView, let document = scrollView.documentView else { return false }
+            let visible = scrollView.contentView.bounds.size
+            return document.frame.width > visible.width + 0.5 || document.frame.height > visible.height + 0.5
+        }
+
+        func refreshCursor() {
+            guard let scrollView = enclosingScrollView else { return }
+            DispatchQueue.main.async { [weak self, weak scrollView] in
+                guard let self, let scrollView else { return }
+                let cursor: NSCursor? = self.canPan ? .openHand : nil
+                guard scrollView.documentCursor != cursor else { return }
+                scrollView.documentCursor = cursor
+                scrollView.window?.invalidateCursorRects(for: scrollView.contentView)
+            }
+        }
+
+        private func handle(_ event: NSEvent) {
+            guard let window, event.window === window, let scrollView = enclosingScrollView else { return }
+            let clipView = scrollView.contentView
+            switch event.type {
+            case .leftMouseDown:
+                let point = scrollView.convert(event.locationInWindow, from: nil)
+                // Overlays drawn above the scroll view (status line, PDF controls) keep their clicks.
+                guard canPan, scrollView.bounds.contains(point),
+                      let hit = window.contentView?.hitTest(event.locationInWindow), hit.isDescendant(of: scrollView) else { return }
+                dragStart = (event.locationInWindow, clipView.bounds.origin)
+                NSCursor.closedHand.push()
+            case .leftMouseDragged:
+                guard let start = dragStart else { return }
+                let dx = event.locationInWindow.x - start.location.x
+                let dy = event.locationInWindow.y - start.location.y
+                var bounds = clipView.bounds
+                bounds.origin.x = start.origin.x - dx
+                bounds.origin.y = clipView.isFlipped ? start.origin.y + dy : start.origin.y - dy
+                clipView.scroll(to: clipView.constrainBoundsRect(bounds).origin)
+                scrollView.reflectScrolledClipView(clipView)
+                NSCursor.closedHand.set()
+            case .leftMouseUp:
+                guard dragStart != nil else { return }
+                dragStart = nil
+                NSCursor.pop()
+                window.invalidateCursorRects(for: clipView)
+            default:
+                break
+            }
+        }
     }
 }
