@@ -60,6 +60,10 @@ verify_app_architecture "$APP_PATH"
 
 "$PROJECT_DIR/Scripts/create-dmg-layout.sh" "$APP_PATH" "$DMG_PATH" "LikeWinView $VERSION"
 
+# Gatekeeper rejects an unsigned disk image even when the app inside is notarized.
+codesign --force --sign "$DEVELOPER_ID_APPLICATION" --timestamp "$DMG_PATH"
+codesign --verify --verbose=2 "$DMG_PATH"
+
 # Submit the exact final DMG; do not rebuild between this step and stapling.
 xcrun notarytool submit "$DMG_PATH" --keychain-profile "$NOTARYTOOL_PROFILE" --wait
 xcrun stapler staple -v "$DMG_PATH"
