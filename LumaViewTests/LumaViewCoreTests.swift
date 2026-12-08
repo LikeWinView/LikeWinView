@@ -289,6 +289,25 @@ final class LumaViewCoreTests: XCTestCase {
         XCTAssertFalse(window.handleViewerKey(try key(8, chars: "c", flags: .shift)), "Modified letters are not hotkeys")
     }
 
+    /// Вырез под камеру: содержимое полного экрана не должно заходить в безопасную зону, а в оконном режиме отступ обнуляется.
+    @MainActor
+    func testFullScreenSafeAreaKeepsContentBelowCameraHousing() throws {
+        let window = ViewerKeyTestWindow(contentRect: NSRect(x: 0, y: 0, width: 300, height: 200), styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer { window.close() }
+        let content = NSView(frame: NSRect(x: 0, y: 0, width: 300, height: 200))
+        window.contentView = content
+        let notch = NSEdgeInsets(top: 38, left: 0, bottom: 0, right: 0)
+
+        window.applyFullScreenSafeArea(notch)
+        XCTAssertEqual(content.additionalSafeAreaInsets.top, 38)
+        XCTAssertEqual(content.safeAreaInsets.top, 38, "Содержимое начинается ниже выреза")
+
+        window.applyFullScreenSafeArea(NSEdgeInsets())
+        XCTAssertEqual(content.additionalSafeAreaInsets.top, 0)
+        XCTAssertEqual(content.safeAreaInsets.top, 0)
+    }
+
     override func setUpWithError() throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("LumaViewTests-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

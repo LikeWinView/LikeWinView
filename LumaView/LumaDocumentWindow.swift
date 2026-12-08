@@ -169,15 +169,23 @@ class LumaDocumentWindow: NSWindow {
         hadShadowBeforeFullScreen = hasShadow
         // Минимальный размер и пропорции относятся к оконному режиму и не должны мешать растягиванию на экран.
         contentAspectRatio = .zero
+        // Безопасная зона (вырез под камеру) задаётся до смены рамки: первый же кадр рисуется уже ниже выреза, без «прыжка».
+        applyFullScreenSafeArea(screen.safeAreaInsets)
         styleMask = [.borderless]
         hasShadow = false
         setFrame(screen.frame, display: true)
         updatePresentationOptions()
     }
 
+    /// Окно занимает весь экран (фон чёрный, поэтому полоса у выреза не заметна), а содержимое SwiftUI не заходит в безопасную зону.
+    func applyFullScreenSafeArea(_ insets: NSEdgeInsets) {
+        contentView?.additionalSafeAreaInsets = insets
+    }
+
     func exitPseudoFullScreen() {
         guard isPseudoFullScreen else { return }
         isPseudoFullScreen = false
+        applyFullScreenSafeArea(NSEdgeInsets())
         if let styleMaskBeforeFullScreen { styleMask = styleMaskBeforeFullScreen }
         hasShadow = hadShadowBeforeFullScreen
         if let frameBeforeFullScreen { setFrame(frameBeforeFullScreen, display: true) }
