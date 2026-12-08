@@ -275,7 +275,7 @@ enum MainMenuLocalization {
                 // the target window, so relocalizing cannot turn Exit into Enter.
                 let window = (item.target as? NSWindow) ?? NSApp?.keyWindow ?? NSApp?.mainWindow
                 actionKey = window.map {
-                    $0.styleMask.contains(.fullScreen) ? "system.item.exitFullScreen" : "system.item.enterFullScreen"
+                    $0.isViewerFullScreen ? "system.item.exitFullScreen" : "system.item.enterFullScreen"
                 } ?? titleKey ?? "system.item.enterFullScreen"
             } else {
                 actionKey = actionName.flatMap { standardItemActionKeys[$0] }
@@ -821,7 +821,7 @@ final class LumaViewWindowRegistry: ObservableObject {
     }
 
     fileprivate var isFullScreen: Bool {
-        commandDocumentController?.window?.styleMask.contains(.fullScreen) == true
+        commandDocumentController?.window?.isViewerFullScreen == true
     }
 
     private var hasBlockingModalPresentation: Bool {
@@ -920,10 +920,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
     private var sizedDocumentURL: URL?
     private var sizedDocumentOrientation: Bool?
     private var sizedDocumentPixelSize: CGSize?
-    private var isFullScreenTransitionInProgress = false
-    /// Автоматический вход в полный экран идёт по своей анимации: без показа окна в оконном размере.
-    private var isAutoEnteringFullScreen = false
-    /// Окно с файлом создаётся прозрачным и проявляется уже внутри полноэкранного пространства.
+    /// Окно с файлом создаётся прозрачным и проявляется уже растянутым на весь экран.
     private var isHiddenForAutoFullScreen = false
     /// Просмотрщик сам уходит в полный экран только один раз для окна: после выхода по клавише F окно остаётся оконным.
     private var hasAutoEnteredFullScreen = false
@@ -947,7 +944,8 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         window.browser = browser
         // Фон просмотрщика чёрный, чтобы по краям вписанного изображения не было белых полос.
         window.backgroundColor = .black
-        window.collectionBehavior.insert(.fullScreenPrimary)
+        // Нативный полный экран отключён: он создаёт отдельный рабочий стол с анимацией переключения.
+        window.collectionBehavior.insert(.fullScreenNone)
         if documentURL != nil, !Self.autoFullScreenDisabled {
             // Не показываем промежуточное окно: оно станет видимым, когда начнётся переход в полный экран.
             window.alphaValue = 0
@@ -974,6 +972,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         window.fullScreenToggleHandler = { [weak self] in
             self?.perform(.toggleFullScreen, localization: Self.currentLocalization)
         }
+        window.installZoomButtonOverride()
         window.toolbar = makeToolbar()
         // Тулбар в заголовке окна не показываем никогда, даже если приложение открыто без файла.
         window.toolbar?.isVisible = false
@@ -1069,38 +1068,37 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         window?.alphaValue = 1
     }
 
-    /// Свой переход в полный экран: окно сразу занимает весь экран, а не растёт из оконного размера.
-    func customWindowsToEnterFullScreen(for window: NSWindow) -> [NSWindow]? {
-        isAutoEnteringFullScreen ? [window] : nil
-    }
-
-    func window(_ window: NSWindow, startCustomAnimationToEnterFullScreenWithDuration duration: TimeInterval) {
-        // Сначала убираем заголовок окна (стиль полного экрана), потом растягиваем и только затем показываем окно.
-        window.styleMask.insert(.fullScreen)
-        if let screen = window.screen ?? NSScreen.main { window.setFrame(screen.frame, display: true) }
-        revealWindowIfHidden()
-        isAutoEnteringFullScreen = false
-    }
-
     /// Окно с изображением открывается на весь экран; приветственное окно без файла остаётся оконным.
     private func enterFullScreenForDocumentIfNeeded() {
         guard !hasAutoEnteredFullScreen, !Self.autoFullScreenDisabled, browser.selectedURL != nil,
-              let window, window.isVisible, !window.isMiniaturized,
-              !window.styleMask.contains(.fullScreen), !isFullScreenTransitionInProgress else { return }
+              let window, window.isVisible, !window.isMiniaturized, !window.isViewerFullScreen else { return }
         hasAutoEnteredFullScreen = true
-        isAutoEnteringFullScreen = true
-        window.toggleFullScreen(nil)
+        setFullScreen(true)
+        revealWindowIfHidden()
+    }
+
+    /// Включает или выключает полный экран на текущем рабочем столе, без перехода в отдельный Space.
+    func setFullScreen(_ enabled: Bool) {
+        guard let window = window as? LumaDocumentWindow, window.isPseudoFullScreen != enabled else { return }
+        if enabled {
+            setWindowChromeHidden(true)
+            window.enterPseudoFullScreen()
+        } else {
+            window.exitPseudoFullScreen()
+            setWindowChromeHidden(false)
+            // Полноэкранный выбор и поворот пропускают обычную подгонку окна: после возврата рамки применяем текущее изображение заново.
+            if let pixelSize = browser.originalPixelSize, let selectedURL = browser.selectedURL {
+                sizedDocumentURL = nil
+                applyDocumentSize(for: pixelSize, documentURL: selectedURL, quarterTurn: browser.quarterTurn)
+            }
+        }
+        finishFullScreenTransition()
     }
 
     /// В полноэкранном режиме не показываем заголовок с логотипом. Тулбар скрыт всегда.
     private func setWindowChromeHidden(_ hidden: Bool) {
         window?.toolbar?.isVisible = false
         window?.titlebarAccessoryViewControllers.forEach { $0.isHidden = hidden }
-    }
-
-    /// Полностью скрываем меню и Dock, чтобы сверху не появлялась полоса с заголовком.
-    func window(_ window: NSWindow, willUseFullScreenPresentationOptions proposedOptions: NSApplication.PresentationOptions) -> NSApplication.PresentationOptions {
-        [.fullScreen, .hideDock, .hideMenuBar]
     }
 
     var canBecomeDocumentWindow: Bool {
@@ -1140,7 +1138,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         case .open, .openInNewWindow:
             return window != nil
         case .toggleFullScreen:
-            return window != nil && !isFullScreenTransitionInProgress
+            return window != nil
         case .previous:
             return browser.hasPrevious || browser.isScanning
         case .next:
@@ -1173,7 +1171,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         case .toggleStatus:
             browser.keepsStatusVisible.toggle()
         case .toggleFullScreen:
-            window?.toggleFullScreen(nil)
+            setFullScreen(!(window?.isViewerFullScreen ?? false))
         case .previous:
             browser.previous()
         case .next:
@@ -1230,60 +1228,20 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         guard let window else { return }
         browser.updateCanvasVisibility(
             isMiniaturized: window.isMiniaturized,
-            isFullScreen: window.styleMask.contains(.fullScreen),
-            isTransitioning: isFullScreenTransitionInProgress,
+            isFullScreen: window.isViewerFullScreen,
+            isTransitioning: false,
             isOccluded: !window.occlusionState.contains(.visible)
         )
     }
 
-    func windowWillEnterFullScreen(_ notification: Notification) {
-        isFullScreenTransitionInProgress = true
-        setWindowChromeHidden(true)
-        LumaViewWindowRegistry.shared.objectWillChange.send()
-        updateCanvasVisibility()
-    }
-
-    func windowWillExitFullScreen(_ notification: Notification) {
-        isFullScreenTransitionInProgress = true
-        setWindowChromeHidden(false)
-        LumaViewWindowRegistry.shared.objectWillChange.send()
-        updateCanvasVisibility()
-    }
-
-    func windowDidEnterFullScreen(_ notification: Notification) {
-        finishFullScreenTransition()
-    }
-
-    func windowDidExitFullScreen(_ notification: Notification) {
-        defer { finishFullScreenTransition() }
-        guard let pixelSize = browser.originalPixelSize,
-              let selectedURL = browser.selectedURL else { return }
-        // Full-screen selection/rotation deliberately skips ordinary window
-        // sizing. Reapply the current image after AppKit restores the old frame.
-        sizedDocumentURL = nil
-        applyDocumentSize(for: pixelSize, documentURL: selectedURL, quarterTurn: browser.quarterTurn)
-    }
-
-    func windowDidFailToEnterFullScreen(_ window: NSWindow) {
-        isAutoEnteringFullScreen = false
-        revealWindowIfHidden()
-        setWindowChromeHidden(false)
-        finishFullScreenTransition()
-    }
-
-    func windowDidFailToExitFullScreen(_ window: NSWindow) {
-        setWindowChromeHidden(true)
-        finishFullScreenTransition()
-    }
-
     private func finishFullScreenTransition() {
-        isFullScreenTransitionInProgress = false
         LumaViewWindowRegistry.shared.objectWillChange.send()
         MainMenuLocalization.applyToMainMenu(Self.currentLocalization)
         updateCanvasVisibility()
     }
 
     func windowWillClose(_ notification: Notification) {
+        (window as? LumaDocumentWindow)?.updatePresentationOptions(isClosing: true)
         dismissInformationPopover()
         browser.suspendCanvasRendering()
         browser.cancelPendingWork()
@@ -1542,7 +1500,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         guard sizedDocumentURL != documentURL || sizedDocumentOrientation != orientation
                 || sizedDocumentPixelSize != imagePixelSize,
               let window,
-              !window.styleMask.contains(.fullScreen),
+              !window.isViewerFullScreen,
               let screen = window.screen ?? NSScreen.main,
               let displayedPixelSize = ImageWindowSizing.displayedPixelSize(
                   for: imagePixelSize,

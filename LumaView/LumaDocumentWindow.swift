@@ -40,11 +40,6 @@ class LumaDocumentWindow: NSWindow {
     /// Физически зажата ли клавиша fn. Флаг .function у самой клавиши Forward Delete выставляется всегда, поэтому состояние fn берём из flagsChanged.
     var isFnHeld = false
 
-    override func resignKey() {
-        isFnHeld = false
-        super.resignKey()
-    }
-
     override func sendEvent(_ event: NSEvent) {
         if event.type == .flagsChanged { isFnHeld = event.modifierFlags.contains(.function) }
         if handleViewerKey(event) { return }
@@ -150,6 +145,75 @@ class LumaDocumentWindow: NSWindow {
     func revealInFinderAndClose() {
         browser?.revealInFinder()
         close()
+    }
+
+    // MARK: - Полный экран без отдельного рабочего стола
+
+    /// Нативный полноэкранный режим создаёт отдельный Space: при входе и выходе macOS показывает анимацию переключения рабочих столов,
+    /// а после закрытия окна выбрасывает пользователя на первый рабочий стол. Поэтому полный экран сделан вручную: окно без рамки
+    /// растягивается на экран на текущем рабочем столе, а Dock и строка меню скрываются через presentationOptions.
+    private(set) var isPseudoFullScreen = false
+    private var frameBeforeFullScreen: NSRect?
+    private var styleMaskBeforeFullScreen: NSWindow.StyleMask?
+    private var hadShadowBeforeFullScreen = true
+
+    /// У окна без рамки по умолчанию нет возможности стать главным, из-за чего не работала бы клавиатура.
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+
+    func enterPseudoFullScreen() {
+        guard !isPseudoFullScreen, let screen = screen ?? NSScreen.main else { return }
+        isPseudoFullScreen = true
+        frameBeforeFullScreen = frame
+        styleMaskBeforeFullScreen = styleMask
+        hadShadowBeforeFullScreen = hasShadow
+        // Минимальный размер и пропорции относятся к оконному режиму и не должны мешать растягиванию на экран.
+        contentAspectRatio = .zero
+        styleMask = [.borderless]
+        hasShadow = false
+        setFrame(screen.frame, display: true)
+        updatePresentationOptions()
+    }
+
+    func exitPseudoFullScreen() {
+        guard isPseudoFullScreen else { return }
+        isPseudoFullScreen = false
+        if let styleMaskBeforeFullScreen { styleMask = styleMaskBeforeFullScreen }
+        hasShadow = hadShadowBeforeFullScreen
+        if let frameBeforeFullScreen { setFrame(frameBeforeFullScreen, display: true) }
+        frameBeforeFullScreen = nil
+        styleMaskBeforeFullScreen = nil
+        updatePresentationOptions()
+        installZoomButtonOverride()
+    }
+
+    /// Скрываем Dock и строку меню только пока окно в полном экране и активно: настройки Dock и меню нужны остальным окнам приложения.
+    func updatePresentationOptions(isClosing: Bool = false) {
+        let shouldHide = isPseudoFullScreen && isKeyWindow && !isClosing
+        let options: NSApplication.PresentationOptions = shouldHide ? [.hideDock, .hideMenuBar] : []
+        if NSApp.presentationOptions != options { NSApp.presentationOptions = options }
+    }
+
+    /// Зелёная кнопка окна должна включать наш полный экран, а не нативный.
+    func installZoomButtonOverride() {
+        guard let button = standardWindowButton(.zoomButton) else { return }
+        button.target = self
+        button.action = #selector(zoomButtonPressed(_:))
+    }
+
+    @objc private func zoomButtonPressed(_ sender: Any?) {
+        fullScreenToggleHandler?()
+    }
+
+    override func becomeKey() {
+        super.becomeKey()
+        updatePresentationOptions()
+    }
+
+    override func resignKey() {
+        isFnHeld = false
+        super.resignKey()
+        updatePresentationOptions()
     }
 
     // MARK: - Копирование в буфер обмена
@@ -407,5 +471,12 @@ final class ImagePasteboardProvider: NSObject, NSPasteboardItemDataProvider {
         context.concatenate(page.getDrawingTransform(.cropBox, rect: CGRect(origin: .zero, size: size), rotate: 0, preserveAspectRatio: true))
         context.drawPDFPage(page)
         return context.makeImage()
+    }
+}
+
+extension NSWindow {
+    /// Окно просмотрщика в нашем полноэкранном режиме (или любое окно в нативном полном экране).
+    var isViewerFullScreen: Bool {
+        (self as? LumaDocumentWindow)?.isPseudoFullScreen ?? styleMask.contains(.fullScreen)
     }
 }
