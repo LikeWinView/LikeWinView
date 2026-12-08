@@ -153,6 +153,8 @@ class LumaDocumentWindow: NSWindow {
     /// а после закрытия окна выбрасывает пользователя на первый рабочий стол. Поэтому полный экран сделан вручную: окно без рамки
     /// растягивается на экран на текущем рабочем столе, а Dock и строка меню скрываются через presentationOptions.
     private(set) var isPseudoFullScreen = false
+    /// Пока показано модальное окно диалога удаления, ключевым становится оно, а не это окно.
+    private var isShowingModalAlert = false
     private var frameBeforeFullScreen: NSRect?
     private var styleMaskBeforeFullScreen: NSWindow.StyleMask?
     private var hadShadowBeforeFullScreen = true
@@ -196,9 +198,9 @@ class LumaDocumentWindow: NSWindow {
     }
 
     /// Скрываем Dock и строку меню только пока окно в полном экране и активно: настройки Dock и меню нужны остальным окнам приложения.
-    /// Пока на окне показан диалог (sheet), ключевым становится он, а не окно, — но Dock и меню при этом должны оставаться скрытыми.
+    /// Пока над окном показан диалог (sheet или модальное окно), ключевым становится он, а не окно, — но Dock и меню при этом должны оставаться скрытыми.
     func updatePresentationOptions(isClosing: Bool = false) {
-        let shouldHide = isPseudoFullScreen && (isKeyWindow || attachedSheet != nil) && !isClosing
+        let shouldHide = isPseudoFullScreen && (isKeyWindow || attachedSheet != nil || isShowingModalAlert) && !isClosing
         let options: NSApplication.PresentationOptions = shouldHide ? [.hideDock, .hideMenuBar] : []
         if NSApp.presentationOptions != options { NSApp.presentationOptions = options }
     }
@@ -336,7 +338,28 @@ class LumaDocumentWindow: NSWindow {
     }
 
     func presentTrashAlert(_ alert: NSAlert, completion: @escaping (NSApplication.ModalResponse) -> Void) {
-        alert.beginSheetModal(for: self, completionHandler: completion)
+        // Отдельное модальное окно вместо sheet: система не затемняет содержимое окна с фото.
+        isShowingModalAlert = true
+        updatePresentationOptions()
+        // AppKit сам смещает окно диалога выше центра при показе, поэтому ставим его по центру экрана и повторяем это в момент, когда окно становится ключевым.
+        alert.layout()
+        let alertWindow = alert.window
+        // В полноэкранном режиме центрируем по экрану, в оконном — по окну с фото.
+        let area: NSRect? = isPseudoFullScreen ? (screen ?? NSScreen.main)?.frame : frame
+        let centerAlert = { [weak alertWindow] in
+            guard let alertWindow, let area else { return }
+            alertWindow.setFrameOrigin(NSPoint(x: area.midX - alertWindow.frame.width / 2, y: area.midY - alertWindow.frame.height / 2))
+        }
+        centerAlert()
+        let keyObserver = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: alertWindow, queue: .main) { _ in centerAlert() }
+        RunLoop.main.perform(inModes: [.modalPanel, .common]) { centerAlert() }
+        let response = NSApp.runModal(for: alertWindow)
+        NotificationCenter.default.removeObserver(keyObserver)
+        alertWindow.orderOut(nil)
+        isShowingModalAlert = false
+        // Окно становится ключевым сразу после закрытия диалога, поэтому пересчитываем настройки на следующем такте: без мигания Dock и меню.
+        DispatchQueue.main.async { [weak self] in self?.updatePresentationOptions() }
+        completion(response)
     }
 
     private func trashFile(_ selection: TrashSelection, localization l: L10n) {
