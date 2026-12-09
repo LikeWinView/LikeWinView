@@ -1,21 +1,18 @@
-# LumaView
+# LikeWinView
 
 **A lightweight native image viewer for macOS.**
 
-Open an image or folder and browse with the arrow keys. Everyday controls stay
-close at hand.
+LikeWinView is an improved fork of [LumaView](https://github.com/ixiehao/LumaView). It keeps the same idea — open an image or folder and browse with the arrow keys, with everyday controls close at hand — and continues from that project with the changes in this repository.
 
-**LumaView 1.3.6** — [Apple Silicon DMG](https://github.com/ixiehao/LumaView/releases/download/v1.3.6/LumaView-1.3.6-arm64.dmg) · [Intel DMG](https://github.com/ixiehao/LumaView/releases/download/v1.3.6/LumaView-1.3.6-x86_64.dmg) · [Website](https://ixiehao.github.io/LumaView/) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Changelog](CHANGELOG.md)
+**LikeWinView 1.0.2** · macOS 12+ · [LumaView](https://github.com/ixiehao/LumaView) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Changelog](CHANGELOG.md)
 
-macOS 12+ · Separate Apple Silicon and Intel installers · ~2 MB each
+Apple menu → **About This Mac**: Apple Silicon is an M-series chip, Intel is an Intel processor. A universal build runs on both.
 
-Apple menu → **About This Mac**: choose Apple Silicon for an M-series chip, or Intel for an Intel processor.
-
-## LumaView in use
+## LikeWinView in use
 
 | Open a file | Browse its folder |
 | --- | --- |
-| ![LumaView native welcome screen with one Open File action](docs/assets/lumaview-welcome.png) | ![LumaView browsing images with folder position and previous-next controls](docs/assets/lumaview-browse.png) |
+| ![LikeWinView welcome screen with one Open File action](docs/assets/lumaview-welcome.png) | ![LikeWinView browsing images with folder position and previous-next controls](docs/assets/lumaview-browse.png) |
 
 ## Highlights
 
@@ -36,20 +33,22 @@ Decoding depends on the macOS version, installed codecs and the individual file.
 
 ## Install
 
-1. Download the DMG for [Apple Silicon](https://github.com/ixiehao/LumaView/releases/download/v1.3.6/LumaView-1.3.6-arm64.dmg) or [Intel](https://github.com/ixiehao/LumaView/releases/download/v1.3.6/LumaView-1.3.6-x86_64.dmg).
-2. Open it and drag **LumaView.app** to **Applications**.
-3. Open LumaView from Applications. To open an image directly, Control-click it in Finder and choose **Open With → LumaView**.
+Installers published by the original LumaView project are a different app. Use a build of this fork.
 
-Use **Help → Check for Updates…** to check manually. When a new version is available, **View Version** opens the release page and keeps your windows open. Quit with `⌘Q` before replacing the app, or use **Go to Download and Quit** from the update dialog.
+1. Build LikeWinView from source, or open a LikeWinView DMG produced from this repository.
+2. Drag **LikeWinView.app** to **Applications**.
+3. Open LikeWinView from Applications. To open an image directly, Control-click it in Finder and choose **Open With → LikeWinView**.
+
+Quit with `⌘Q` before replacing the app.
 
 ### If macOS blocks the first launch
 
-The app uses ad-hoc signing and is distributed without Apple notarization.
+A copy signed with a Developer ID and notarized by Apple opens normally. An unsigned or ad-hoc build can be blocked.
 
-Messages vary by macOS version: the developer may be unverified, or Apple may be unable to check the app for malicious software. If you trust the copy downloaded from this project's GitHub Releases or supplied by the developer for testing:
+Messages vary by macOS version: the developer may be unverified, or Apple may be unable to check the app for malicious software. If you trust the copy you built or received:
 
-1. Try opening **LumaView** from Applications once, then dismiss that alert.
-2. Follow the settings path below, find the message about **LumaView**, and click **Open Anyway**.
+1. Try opening **LikeWinView** from Applications once, then dismiss that alert.
+2. Follow the settings path below, find the message about **LikeWinView**, and click **Open Anyway**.
 3. Authenticate if prompted, then confirm **Open**. Subsequent launches normally work by double-clicking.
 
 | macOS version | Settings path |
@@ -57,15 +56,15 @@ Messages vary by macOS version: the developer may be unverified, or Apple may be
 | macOS 12 Monterey | Apple menu → **System Preferences → Security & Privacy → General** |
 | macOS 13 Ventura or later | Apple menu → **System Settings → Privacy & Security**, then scroll to **Security** |
 
-If **Open Anyway** is missing, try opening LumaView again, then return to settings. A damaged-app or malware warning is different: stop and download a fresh copy from the project or report the issue instead of overriding it.
+If **Open Anyway** is missing, try opening LikeWinView again, then return to settings. A damaged-app or malware warning is different: stop and use a fresh build instead of overriding it.
 
 See [Apple's opening instructions](https://support.apple.com/en-us/102445).
 
-### Make LumaView the default image viewer
+### Make LikeWinView the default image viewer
 
-In Finder, select an image → press `⌘I` → choose **LumaView** under **Open with** → click **Change All…**.
+In Finder, select an image → press `⌘I` → choose **LikeWinView** under **Open with** → click **Change All…**.
 
-The DMG is only the installer. Removing it never removes LumaView or your images; to uninstall later, move `LumaView.app` from Applications to Trash.
+A DMG is only the installer. Removing it never removes LikeWinView or your images; to uninstall later, move `LikeWinView.app` from Applications to Trash.
 
 ## Shortcuts
 
@@ -87,7 +86,7 @@ In a multi-page PDF, click the page number or choose **Browse → Go to Page…*
 
 ## Build from source
 
-Use the macOS/Xcode toolchain described in the [development guide](docs/DEVELOPMENT.md). The built app runs on macOS 12 or later, on both Apple Silicon and Intel Macs.
+Use the macOS/Xcode toolchain described in the [development guide](docs/DEVELOPMENT.md). The built app runs on macOS 12 or later, on both Apple Silicon and Intel Macs. The Xcode project and scheme still use the upstream name; the product is **LikeWinView.app**.
 
 ```sh
 open LumaView.xcodeproj
@@ -106,9 +105,9 @@ Release packaging, manual QA, and performance baselines are documented in
 
 ## Feedback and contribution
 
-Found a problem or have an idea? Use the structured [bug report](https://github.com/ixiehao/LumaView/issues/new?template=bug_report.yml) or [feature request](https://github.com/ixiehao/LumaView/issues/new?template=feature_request.yml) form. See [Contributing](CONTRIBUTING.md) for development expectations, [Privacy](PRIVACY.md) for local-data behavior, and [Security](SECURITY.md) for responsible disclosure.
+LikeWinView is developed separately from LumaView. Report problems and ideas for this fork in this repository. See [Contributing](CONTRIBUTING.md) for development expectations, [Privacy](PRIVACY.md) for local-data behavior, and [Security](SECURITY.md) for responsible disclosure.
 
-LumaView is available under the [MIT License](LICENSE). Tabler icon attribution is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The original project is [LumaView](https://github.com/ixiehao/LumaView) by its contributors. LikeWinView stays under the [MIT License](LICENSE). Tabler icon attribution is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Development documentation
 
