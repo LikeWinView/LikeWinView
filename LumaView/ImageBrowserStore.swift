@@ -510,6 +510,8 @@ final class ImageBrowserStore: ObservableObject {
     @Published var status: ImageBrowserStatus?
     @Published private(set) var folderScanErrorMessage: String?
     @Published private(set) var imageLoadFailed = false
+    /// Становится true после первого завершённого рендера (успешного или нет): с этого момента окну есть что показать.
+    @Published private(set) var hasReportedImageLoad = false
     @Published private(set) var previewFailure: ImagePreviewFailure?
     @Published private(set) var isScanning = false
     @Published private(set) var isPreparingPrint = false
@@ -634,6 +636,7 @@ final class ImageBrowserStore: ObservableObject {
     func reportImageLoadResult(isAvailable: Bool, failure: ImagePreviewFailure? = nil) {
         previewFailure = isAvailable ? nil : (failure ?? .cannotDecode)
         imageLoadFailed = !isAvailable
+        hasReportedImageLoad = true
     }
 
     func chooseImage(_ l: L10n) {

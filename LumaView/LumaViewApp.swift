@@ -994,6 +994,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
                 self.refreshTitle()
                 self.window?.toolbar?.validateVisibleItems()
                 self.enterFullScreenForDocumentIfNeeded()
+                self.revealWindowWhenImageReady()
             }
         }
         // Observe the emitted selection, not a later objectWillChange callback:
@@ -1057,9 +1058,18 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         LumaViewWindowRegistry.shared.activate(browser)
         enterFullScreenForDocumentIfNeeded()
         if isHiddenForAutoFullScreen {
-            // Страховка: если файл не открылся (или сканирование папки затянулось), окно всё равно должно появиться.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.revealWindowIfHidden() }
+            // Страховка: если файл не открылся (или рендер завис), окно всё равно должно появиться.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in self?.revealWindowIfHidden() }
         }
+    }
+
+    /// Окно остаётся прозрачным, пока картинка не отрисована, чтобы не показывать пустой чёрный фон.
+    private func revealWindowWhenImageReady() {
+        guard isHiddenForAutoFullScreen, hasAutoEnteredFullScreen, browser.hasReportedImageLoad else { return }
+        // Даём SwiftUI применить загруженное изображение к представлению, и только затем проявляем окно.
+        window?.contentView?.layoutSubtreeIfNeeded()
+        window?.displayIfNeeded()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in self?.revealWindowIfHidden() }
     }
 
     private func revealWindowIfHidden() {
@@ -1074,7 +1084,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
               let window, window.isVisible, !window.isMiniaturized, !window.isViewerFullScreen else { return }
         hasAutoEnteredFullScreen = true
         setFullScreen(true)
-        revealWindowIfHidden()
+        revealWindowWhenImageReady()
     }
 
     /// Включает или выключает полный экран на текущем рабочем столе, без перехода в отдельный Space.
