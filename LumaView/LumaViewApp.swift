@@ -949,6 +949,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         if documentURL != nil, !Self.autoFullScreenDisabled {
             // Не показываем промежуточное окно: оно станет видимым, когда начнётся переход в полный экран.
             window.alphaValue = 0
+            window.raiseAboveSystemOpenAnimation()
             isHiddenForAutoFullScreen = true
         }
         window.isReleasedWhenClosed = false
@@ -1076,6 +1077,8 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         guard isHiddenForAutoFullScreen else { return }
         isHiddenForAutoFullScreen = false
         window?.alphaValue = 1
+        // Анимация открытия файла в Finder успевает доиграть за это время, после чего возвращаем обычный уровень окна.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in (self?.window as? LumaDocumentWindow)?.restoreNormalLevel() }
     }
 
     /// Окно с изображением открывается на весь экран; приветственное окно без файла остаётся оконным.

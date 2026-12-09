@@ -184,9 +184,20 @@ class LumaDocumentWindow: NSWindow {
         contentView?.additionalSafeAreaInsets = insets
     }
 
+    /// Временно поднимает окно выше системных окон, чтобы затухающее превью файла из анимации открытия (Finder) не было видно поверх чёрного фона.
+    func raiseAboveSystemOpenAnimation() {
+        level = .screenSaver
+    }
+
+    /// Возвращает обычный уровень окна, чтобы оно не перекрывало диалоги и другие приложения.
+    func restoreNormalLevel() {
+        if level != .normal { level = .normal }
+    }
+
     func exitPseudoFullScreen() {
         guard isPseudoFullScreen else { return }
         isPseudoFullScreen = false
+        restoreNormalLevel()
         applyFullScreenSafeArea(NSEdgeInsets())
         if let styleMaskBeforeFullScreen { styleMask = styleMaskBeforeFullScreen }
         hasShadow = hadShadowBeforeFullScreen
