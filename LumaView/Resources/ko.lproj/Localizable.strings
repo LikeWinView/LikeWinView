@@ -195,6 +195,7 @@
 "help.trashNow" = "확인 없이 사진 삭제";
 "help.reveal" = "뷰어를 닫고 Finder에서 파일 보기";
 "help.info" = "이 창 표시 / 숨기기";
+"help.statusBar" = "하단 바 표시 / 숨기기";
 "help.quit" = "앱 종료";
 "help.trackpad" = "트랙패드";
 "help.gestures" = "핀치로 확대/축소, 스크롤로 이동, 스와이프로 넘기기, 더블 클릭으로 맞추기";

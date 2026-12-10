@@ -195,6 +195,7 @@
 "help.trashNow" = "確認なしで写真を削除";
 "help.reveal" = "ビューアを閉じて Finder でファイルを表示";
 "help.info" = "このウインドウを表示 / 非表示";
+"help.statusBar" = "下部バーを表示 / 非表示";
 "help.quit" = "アプリを終了";
 "help.trackpad" = "トラックパッド";
 "help.gestures" = "ピンチで拡大縮小、スクロールで移動、スワイプで切り替え、ダブルクリックで全体表示";

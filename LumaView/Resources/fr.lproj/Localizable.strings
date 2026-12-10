@@ -195,6 +195,7 @@
 "help.trashNow" = "Supprimer la photo sans confirmation";
 "help.reveal" = "Fermer la visionneuse et afficher le fichier dans le Finder";
 "help.info" = "Afficher / masquer cette fenêtre";
+"help.statusBar" = "Afficher / masquer la barre du bas";
 "help.quit" = "Quitter l’application";
 "help.trackpad" = "Trackpad";
 "help.gestures" = "Pincer pour zoomer, défiler pour déplacer, balayer pour parcourir, double-clic pour ajuster";

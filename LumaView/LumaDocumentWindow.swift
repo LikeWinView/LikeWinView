@@ -10,6 +10,7 @@ class LumaDocumentWindow: NSWindow {
         static let c: UInt16 = 8
         static let f: UInt16 = 3
         static let i: UInt16 = 34
+        static let n: UInt16 = 45
         static let returnKey: UInt16 = 36
         static let keypadEnter: UInt16 = 76
         static let space: UInt16 = 49
@@ -60,7 +61,7 @@ class LumaDocumentWindow: NSWindow {
             && !(firstResponder is NSTextView) && !(firstResponder is NSControl)
     }
 
-    /// Горячие клавиши просмотрщика: Esc, F, C, I, Space, стрелки, Return, +/-.
+    /// Горячие клавиши просмотрщика: Esc, F, C, I, N, Space, стрелки, Return, +/-.
     @discardableResult
     func handleViewerKey(_ event: NSEvent) -> Bool {
         guard acceptsViewerKey(event), let browser else { return false }
@@ -99,6 +100,13 @@ class LumaDocumentWindow: NSWindow {
             return true
         case KeyCode.i:
             if !event.isARepeat { browser.isHelpVisible.toggle() }
+            return true
+        case KeyCode.n:
+            // Настройка общая для всех окон и сохраняется между запусками (читается через @AppStorage в канве).
+            if !event.isARepeat {
+                let defaults = UserDefaults.standard
+                defaults.set(!(defaults.object(forKey: ImageCanvasView.showsStatusBarKey) as? Bool ?? true), forKey: ImageCanvasView.showsStatusBarKey)
+            }
             return true
         case KeyCode.c:
             guard hasSelection else { return false }

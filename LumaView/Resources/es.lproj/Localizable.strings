@@ -195,6 +195,7 @@
 "help.trashNow" = "Eliminar foto sin preguntar";
 "help.reveal" = "Cerrar el visor y mostrar el archivo en el Finder";
 "help.info" = "Mostrar / ocultar esta ventana";
+"help.statusBar" = "Mostrar / ocultar la barra inferior";
 "help.quit" = "Salir de la aplicación";
 "help.trackpad" = "Trackpad";
 "help.gestures" = "Pellizca para hacer zoom, desplaza para moverte, desliza para cambiar de foto, doble clic para ajustar";

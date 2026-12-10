@@ -75,6 +75,7 @@ A DMG is only the installer. Removing it never removes LikeWinView or your image
 | Previous / next PDF page | `↑` / `↓` |
 | Show image information | `⌘ I` |
 | Keep file information visible | `⌃ ⌘ I` |
+| Show / hide the bottom bar (remembered) | `N` |
 | Previous / next image | `←` / `→` |
 | Zoom in / out | `⌘ +` / `⌘ -` |
 | Fit image | `⌘ 0` |

@@ -195,6 +195,7 @@
 "help.trashNow" = "Delete photo without asking";
 "help.reveal" = "Close viewer and show the file in Finder";
 "help.info" = "Show / hide this window";
+"help.statusBar" = "Show / hide the bottom bar";
 "help.quit" = "Quit the app";
 "help.trackpad" = "Trackpad";
 "help.gestures" = "Pinch to zoom, scroll to pan, swipe to browse, double-click to fit";

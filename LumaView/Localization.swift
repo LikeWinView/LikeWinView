@@ -39,7 +39,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         "system.item.enterFullScreen", "system.item.exitFullScreen", "system.item.showToolbar", "system.item.hideToolbar", "system.item.customizeToolbar", "system.item.minimize", "system.item.zoom", "system.item.bringAllToFront", "system.item.help",
         "button.openImage", "status.copied", "button.delete", "trash.deletePhotoTitle", "trash.deletePhotoMessage",
         "help.title", "help.close", "help.key.space", "help.next", "help.previous", "help.zoom", "help.fullscreen", "help.copy",
-        "help.trash", "help.trashNow", "help.reveal", "help.info", "help.quit", "help.trackpad", "help.gestures",
+        "help.trash", "help.trashNow", "help.reveal", "help.info", "help.statusBar", "help.quit", "help.trackpad", "help.gestures",
         "dialog.openImage.title", "dialog.openImage.action",
         "error.emptyFolder", "error.unsupportedFormat", "error.noPrintSelection", "error.printPreparation", "status.preparingPrint", "status.indexingFolder",
         "toolbar.previous", "toolbar.next", "toolbar.zoomOut", "toolbar.fit", "toolbar.zoomIn", "toolbar.rotateLeft", "toolbar.rotateRight", "toolbar.info", "toolbar.print",

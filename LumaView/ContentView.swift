@@ -205,6 +205,7 @@ private struct ShortcutsOverlay: View {
             ("fn + ⌫ / fn + ⌦", l.text("help.trashNow")),
             ("↩", l.text("help.reveal")),
             ("I", l.text("help.info")),
+            ("N", l.text("help.statusBar")),
             ("Esc", l.text("help.quit")),
             (l.text("help.trackpad"), l.text("help.gestures"))
         ]

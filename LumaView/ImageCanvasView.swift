@@ -71,6 +71,9 @@ struct ImageCanvasView: View {
     let l: L10n
     var showPDFPagePicker: (L10n) -> Void = { _ in }
     @Environment(\.displayScale) private var displayScale
+    /// Ключ настройки «показывать нижнюю панель» (переключается клавишей N).
+    static let showsStatusBarKey = "luma.showStatusBar"
+    @AppStorage(ImageCanvasView.showsStatusBarKey) private var showsStatusBar = true
     @State private var image: NSImage?
     @State private var animatedImage: NSImage?
     @State private var animatedGeneration: Int?
@@ -95,9 +98,10 @@ struct ImageCanvasView: View {
     }()
 
     private var showsStatus: Bool {
-        statusIsRecent || statusIsHovered || browser.keepsStatusVisible
+        // Клавиша N полностью скрывает нижнюю панель, независимо от остальных условий.
+        showsStatusBar && (statusIsRecent || statusIsHovered || browser.keepsStatusVisible
             || NSWorkspace.shared.isVoiceOverEnabled || browser.isScanning
-            || browser.displayStatusMessage(l) != nil
+            || browser.displayStatusMessage(l) != nil)
     }
     @GestureState private var gestureScale: CGFloat = 1
 
@@ -152,6 +156,9 @@ struct ImageCanvasView: View {
                     Spacer()
                     statusLine(absoluteZoomPercent: renderedZoomPercent)
                         .opacity(showsStatus ? 1 : 0)
+                        // Анимация действует только на саму панель: если повесить её на весь ZStack,
+                        // то любые изменения изображения в тот же момент (загрузка, пересчёт размера) тоже анимируются и картинка «моргает».
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: showsStatus)
                         .allowsHitTesting(showsStatus)
                         .accessibilityHidden(!showsStatus)
                 }
@@ -162,8 +169,7 @@ struct ImageCanvasView: View {
                 }
                 .accessibilityHidden(true)
             }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: showsStatus)
-            .task(id: "\(browser.selectionGeneration)-\(browser.zoom)-\(browser.quarterTurn.rawValue)") {
+            .task(id: "\(browser.selectionGeneration)-\(browser.zoom)-\(browser.quarterTurn.rawValue)-\(showsStatusBar)") {
                 statusIsRecent = true
                 do { try await Task.sleep(nanoseconds: 2_500_000_000) }
                 catch { return }

@@ -195,6 +195,7 @@
 "help.trashNow" = "不经确认直接删除照片";
 "help.reveal" = "关闭查看器并在访达中显示文件";
 "help.info" = "显示 / 隐藏此窗口";
+"help.statusBar" = "显示 / 隐藏底部栏";
 "help.quit" = "退出应用";
 "help.trackpad" = "触控板";
 "help.gestures" = "捏合缩放、滑动平移、轻扫切换、双击适应窗口";
