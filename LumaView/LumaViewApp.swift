@@ -925,6 +925,12 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
     /// Просмотрщик сам уходит в полный экран только один раз для окна: после выхода по клавише F окно остаётся оконным.
     private var hasAutoEnteredFullScreen = false
     private static let autoFullScreenDisabled = ProcessInfo.processInfo.environment["LUMAVIEW_DISABLE_AUTO_FULLSCREEN"] == "1"
+    /// Последний выбранный пользователем режим: по умолчанию (пока выбора не было) окно открывается на весь экран.
+    private static let startsFullScreenKey = "luma.startsFullScreen"
+    private static var startsFullScreen: Bool {
+        UserDefaults.standard.object(forKey: startsFullScreenKey) as? Bool ?? true
+    }
+    private static var shouldAutoEnterFullScreen: Bool { !autoFullScreenDisabled && startsFullScreen }
     private let authoredMinimumContentSize = NSSize(width: 560, height: 380)
 
     init(documentURL: URL?, updateChecker: UpdateChecker) {
@@ -947,7 +953,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         // Нативный полный экран отключён: он создаёт отдельный рабочий стол с анимацией переключения.
         window.collectionBehavior.insert(.fullScreenNone)
         if documentURL != nil, !Self.autoFullScreenDisabled {
-            // Не показываем промежуточное окно: оно станет видимым, когда начнётся переход в полный экран.
+            // Не показываем промежуточное окно: оно станет видимым, когда картинка готова (в полном экране — после перехода, в оконном — после подгонки размера).
             window.alphaValue = 0
             window.raiseAboveSystemOpenAnimation()
             isHiddenForAutoFullScreen = true
@@ -1026,6 +1032,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
                           self.browser.selectionGeneration == generation,
                           self.browser.originalPixelSize == size else { return }
                     self.applyDocumentSize(for: size, documentURL: selectedURL, quarterTurn: self.browser.quarterTurn)
+                    self.revealWindowWhenImageReady()
                 }
             }
         quarterTurnObserver = browser.$quarterTurn
@@ -1066,7 +1073,13 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
 
     /// Окно остаётся прозрачным, пока картинка не отрисована, чтобы не показывать пустой чёрный фон.
     private func revealWindowWhenImageReady() {
-        guard isHiddenForAutoFullScreen, hasAutoEnteredFullScreen, browser.hasReportedImageLoad else { return }
+        guard isHiddenForAutoFullScreen, browser.hasReportedImageLoad else { return }
+        if Self.shouldAutoEnterFullScreen {
+            guard hasAutoEnteredFullScreen else { return }
+        } else {
+            // В оконном режиме окно проявляется, когда размер уже подогнан под картинку (или загрузка не удалась и подгонять нечего).
+            guard browser.imageLoadFailed || (sizedDocumentURL != nil && sizedDocumentURL == browser.selectedURL) else { return }
+        }
         // Даём SwiftUI применить загруженное изображение к представлению, и только затем проявляем окно.
         window?.contentView?.layoutSubtreeIfNeeded()
         window?.displayIfNeeded()
@@ -1083,7 +1096,7 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
 
     /// Окно с изображением открывается на весь экран; приветственное окно без файла остаётся оконным.
     private func enterFullScreenForDocumentIfNeeded() {
-        guard !hasAutoEnteredFullScreen, !Self.autoFullScreenDisabled, browser.selectedURL != nil,
+        guard !hasAutoEnteredFullScreen, Self.shouldAutoEnterFullScreen, browser.selectedURL != nil,
               let window, window.isVisible, !window.isMiniaturized, !window.isViewerFullScreen else { return }
         hasAutoEnteredFullScreen = true
         setFullScreen(true)
@@ -1192,7 +1205,10 @@ private final class LumaViewWindowController: NSWindowController, NSWindowDelega
         case .toggleStatus:
             browser.keepsStatusVisible.toggle()
         case .toggleFullScreen:
-            setFullScreen(!(window?.isViewerFullScreen ?? false))
+            let enabled = !(window?.isViewerFullScreen ?? false)
+            // Запоминаем только выбор пользователя (F, меню, зелёная кнопка), но не автоматический вход при открытии файла.
+            UserDefaults.standard.set(enabled, forKey: Self.startsFullScreenKey)
+            setFullScreen(enabled)
         case .previous:
             browser.previous()
         case .next:
